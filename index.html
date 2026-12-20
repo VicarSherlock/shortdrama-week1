@@ -350,6 +350,7 @@ footer{margin-top:24px;padding:14px 0 8px;border-top:2px solid var(--line);font-
   .toolbtn{min-height:40px;padding:0 10px;font-size:.78em}
   .red-prog{margin-left:0}
 }
+@media(max-width:360px){h1{font-size:1.85em}h1 span{font-size:.62em}.seal{font-size:.4em;padding:1px 6px;margin-left:6px}}
 @media print{
   #fx{display:none !important}
   .top,.smallbtn,#topBtn,#tip,.red-prog{display:none !important}
@@ -395,7 +396,7 @@ footer{margin-top:24px;padding:14px 0 8px;border-top:2px solid var(--line);font-
 #logout{display:none;position:fixed;left:16px;bottom:18px;z-index:90;min-height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line2);background:rgba(255,253,248,.92);color:var(--muted);font-size:.72em;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(30,30,30,.08)}
 body.unlocked #logout{display:inline-flex;align-items:center}
 #app[hidden]{display:none!important}
-@media(max-width:520px){.gate{padding:14px 12px 20px;align-items:flex-start}.gate-card{padding:20px 15px 16px}.gate h2{font-size:1.5em}.gate-avatar{width:66px;height:66px}}
+@media(max-width:520px){.gate{padding:12px 10px 18px;align-items:flex-start}.gate-card{padding:15px 13px 13px;border-radius:22px}.gate-avatar{width:56px;height:56px;margin-bottom:7px;border-width:2.5px}.gate .eyebrow{font-size:.7em;margin-bottom:6px;padding:2px 9px}.gate h2{font-size:1.4em;margin-bottom:3px}.gate .lead{font-size:.8em;line-height:1.65;margin-bottom:9px}.auth-tabs{margin-bottom:8px}.auth-tab{min-height:42px;font-size:.86em}.auth-form{gap:5px}.auth-form label{font-size:.76em}.auth-input{min-height:48px;padding:7px 12px;font-size:1em}.pw-wrap .auth-input{padding-right:68px}.eye-btn{min-height:36px;font-size:.74em}.gate-submit{min-height:50px;font-size:.96em}.gate-err{min-height:1.3em;margin-top:4px!important;font-size:.8em}.gate-note{font-size:.7em;line-height:1.65;margin-top:4px!important}}
 
 </style>
 </head>
@@ -405,7 +406,7 @@ body.unlocked #logout{display:inline-flex;align-items:center}
     <div class="gate-avatar" role="img" aria-label="哈基咪头像"></div>
     <div class="eyebrow">短剧剧本班 · 第一周 · 课后小册</div>
     <h2>先登录，再看小册</h2>
-    <p class="lead">第一次来，点“注册”；用你自己的昵称设个密码就行。</p>
+    <p class="lead">第一次来，点“注册”；请使用班级群内昵称，密码自己设，一个字母或数字都行。</p>
     <div class="auth-tabs" role="tablist" aria-label="登录或注册">
       <span class="auth-pill" aria-hidden="true"></span>
       <button type="button" class="auth-tab on" id="tabLogin" role="tab" aria-selected="true">登录</button>
@@ -413,24 +414,24 @@ body.unlocked #logout{display:inline-flex;align-items:center}
     </div>
     <div class="auth-stage" id="authStage">
       <form class="auth-form on" id="loginForm" novalidate aria-hidden="false">
-        <label for="loginUser">昵称</label>
-        <input class="auth-input" id="loginUser" type="text" maxlength="20" autocomplete="username" placeholder="输入你的昵称">
+        <label for="loginUser">班级群内昵称</label>
+        <input class="auth-input" id="loginUser" type="text" maxlength="20" autocomplete="username" placeholder="输入班级群内昵称">
         <label for="loginPass">密码</label>
         <div class="pw-wrap"><input class="auth-input" id="loginPass" type="password" maxlength="64" autocomplete="current-password" placeholder="输入密码"><button type="button" class="eye-btn" data-target="loginPass">显示</button></div>
         <button type="submit" class="gate-submit" id="loginSubmit">登录</button>
       </form>
       <form class="auth-form" id="registerForm" novalidate aria-hidden="true">
-        <label for="regUser">起一个自己的昵称（2 到 20 个字）</label>
-        <input class="auth-input" id="regUser" type="text" maxlength="20" autocomplete="username" placeholder="比如：小咪、张阿姨">
-        <label for="regPass">密码（自己设，至少 6 位）</label>
-        <div class="pw-wrap"><input class="auth-input" id="regPass" type="password" maxlength="64" autocomplete="new-password" placeholder="设一个密码"><button type="button" class="eye-btn" data-target="regPass">显示</button></div>
+        <label for="regUser">请使用班级群内昵称</label>
+        <input class="auth-input" id="regUser" type="text" maxlength="20" autocomplete="username" placeholder="和班级群一样，比如：小咪、张阿姨">
+        <label for="regPass">密码（一个字母或数字都行）</label>
+        <div class="pw-wrap"><input class="auth-input" id="regPass" type="password" maxlength="64" autocomplete="new-password" placeholder="随意设一个密码"><button type="button" class="eye-btn" data-target="regPass">显示</button></div>
         <label for="regPass2">再输一遍密码</label>
-        <input class="auth-input" id="regPass2" type="password" maxlength="64" autocomplete="new-password" placeholder="确认密码">
+        <input class="auth-input" id="regPass2" type="password" maxlength="64" autocomplete="new-password" placeholder="再输一遍">
         <button type="submit" class="gate-submit" id="regSubmit">注册并进入</button>
       </form>
     </div>
     <p class="gate-err" id="gateErr" role="alert"></p>
-    <p class="gate-note">一个昵称加自己设的密码，就能打开这份小册。公共设备用完，记得点左下角“退出登录”。</p>
+    <p class="gate-note">昵称请和班级群里保持一致，方便小助理认出你。公共设备用完，记得点左下角“退出登录”。</p>
   </div>
 </div>
 <noscript><p style="padding:20px;text-align:center">需要在浏览器里开启 JavaScript，才能登录打开小册。</p></noscript>
@@ -856,7 +857,7 @@ function initWeekApp(){
     var p1 = document.getElementById('regPass').value || '';
     var p2 = document.getElementById('regPass2').value || '';
     if(username.length < 2 || username.length > 20){ fail('昵称要 2 到 20 个字。'); return; }
-    if(p1.length < 6){ fail('密码至少 6 位。'); return; }
+    if(!p1){ fail('密码先设一个，一个字母或数字都行。'); return; }
     if(p1 !== p2){ fail('两次输入的密码不一样。'); return; }
     errEl.textContent = '';
     busy(regSubmit, true, '正在注册…');
