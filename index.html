@@ -593,7 +593,8 @@ body.unlocked .chat-fab{display:inline-flex}
 
 
 /* 背景闭环视频 + 中间纸雾 */
-.bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:0;pointer-events:none;background:#f4eddb}
+.bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:0;pointer-events:none;background:#f4eddb;display:none}
+body.has-bgvid .bgvid{display:block}
 .bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.80) 0%,rgba(250,246,235,.64) 46%,rgba(250,246,235,.24) 76%,rgba(250,246,235,0) 100%)}
 body.has-bgvid #inkbg{display:none}
 body.has-bgvid .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,250,240,.95)}
@@ -1955,7 +1956,7 @@ function initWeekApp(){
 }
 
 (function(){
-  // 背景闭环视频：能播就让代码水墨层退下；播不了自动退回代码动画
+  // 背景闭环视频：单路 6s 正放原生循环；播不了退回代码水墨
   (function(){
     var v = document.getElementById('bgvid');
     if(!v) return;
@@ -1977,16 +1978,13 @@ function initWeekApp(){
     var srcEl = v.querySelector('source');
     if(srcEl) srcEl.addEventListener('error', function(){ useCanvas(false); });
     try { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); } catch(e){}
-    function tryPlay(){
-      var p;
-      try { p = v.play(); } catch(e){ useCanvas(false); return; }
-      if(p && p.catch) p.catch(function(){
-        var kick = function(){ try { v.muted = true; v.play().then(useVideo, function(){ useCanvas(false); }); } catch(e){} };
-        document.addEventListener('pointerdown', kick, {once:true});
-        document.addEventListener('touchstart', kick, {once:true, passive:true});
-      });
-    }
-    tryPlay();
+    var p;
+    try { p = v.play(); } catch(e){ useCanvas(false); return; }
+    if(p && p.catch) p.catch(function(){
+      var kick = function(){ try { v.muted = true; v.play().then(useVideo, function(){ useCanvas(false); }); } catch(e){} };
+      document.addEventListener('pointerdown', kick, {once:true});
+      document.addEventListener('touchstart', kick, {once:true, passive:true});
+    });
     setTimeout(function(){ if(!live && v.readyState < 2) useCanvas(true); }, 7000);
   })();
 
