@@ -591,9 +591,19 @@ body.unlocked .chat-fab{display:inline-flex}
 .sd-points{flex:none;margin-top:8px;padding:7px 9px;border:1.5px dashed var(--line2);border-radius:11px;font-size:.74em;line-height:1.7;color:var(--muted);background:rgba(255,253,248,.75)}
 .sd-points b{color:var(--teal);font-size:1.08em}
 
+
+/* 背景闭环视频 + 中间纸雾 */
+.bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:0;pointer-events:none;background:#f4eddb}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.80) 0%,rgba(250,246,235,.64) 46%,rgba(250,246,235,.24) 76%,rgba(250,246,235,0) 100%)}
+body.has-bgvid #inkbg{display:none}
+@media(max-width:760px){.bgvid{object-position:50% 46%}.bgveil{background:radial-gradient(ellipse 88% 70% at 50% 46%,rgba(250,246,235,.82) 0%,rgba(250,246,235,.66) 52%,rgba(250,246,235,.28) 82%,rgba(250,246,235,0) 100%)}}
+@media print{.bgvid,.bgveil{display:none!important}}
+
 </style>
 </head>
 <body class="locked">
+<video id="bgvid" class="bgvid" muted loop playsinline autoplay preload="auto" poster="assets/bg_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/bg_loop.mp4" type="video/mp4"></video>
+<div class="bgveil" id="bgveil" aria-hidden="true"></div>
 <div class="gate" id="gate">
   <div class="gate-card" id="gateCard">
     <div class="gate-avatar" role="img" aria-label="哈基咪头像"></div>
@@ -1335,6 +1345,7 @@ body.unlocked .chat-fab{display:inline-flex}
 
   var lastDraw = 0;
   function frame(ts){
+    if(window.__inkOff){ lastDraw = 0; requestAnimationFrame(frame); return; }
     if(ts - lastDraw < 32){ requestAnimationFrame(frame); return; }
     var dt = lastDraw ? Math.min(34, ts - lastDraw) / 1000 : 0;
     lastDraw = ts;
@@ -1934,6 +1945,38 @@ function initWeekApp(){
 }
 
 (function(){
+  // 背景闭环视频：能播就让代码水墨层退下；播不了自动退回代码动画
+  (function(){
+    var v = document.getElementById('bgvid');
+    if(!v) return;
+    var live = false;
+    function useVideo(){
+      if(live) return; live = true;
+      document.body.classList.add('has-bgvid');
+      window.__inkOff = true;
+    }
+    function useCanvas(){
+      live = false;
+      document.body.classList.remove('has-bgvid');
+      window.__inkOff = false;
+    }
+    v.addEventListener('playing', useVideo);
+    v.addEventListener('error', useCanvas, true);
+    var srcEl = v.querySelector('source');
+    if(srcEl) srcEl.addEventListener('error', useCanvas);
+    try { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); } catch(e){}
+    function tryPlay(){
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){
+        var kick = function(){ try { v.muted = true; v.play().then(useVideo, useCanvas); } catch(e){} };
+        document.addEventListener('pointerdown', kick, {once:true});
+        document.addEventListener('touchstart', kick, {once:true, passive:true});
+      });
+    }
+    tryPlay();
+    setTimeout(function(){ if(!live && v.readyState < 2) useCanvas(); }, 7000);
+  })();
+
   var API = "https://week1-account-api.app.workbuddy.host";
   var SHARE = "WPX52G62IY";
   var TOKEN_KEY = 'w1_account_token_v1';
