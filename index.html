@@ -596,6 +596,9 @@ body.unlocked .chat-fab{display:inline-flex}
 .bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:0;pointer-events:none;background:#f4eddb}
 .bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.80) 0%,rgba(250,246,235,.64) 46%,rgba(250,246,235,.24) 76%,rgba(250,246,235,0) 100%)}
 body.has-bgvid #inkbg{display:none}
+body.has-bgvid .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,250,240,.95)}
+body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.bgvid{transform:translateZ(0);backface-visibility:hidden}
 @media(max-width:760px){.bgvid{object-position:50% 46%}.bgveil{background:radial-gradient(ellipse 88% 70% at 50% 46%,rgba(250,246,235,.82) 0%,rgba(250,246,235,.66) 52%,rgba(250,246,235,.28) 82%,rgba(250,246,235,0) 100%)}}
 @media print{.bgvid,.bgveil{display:none!important}}
 
@@ -1343,9 +1346,16 @@ body.has-bgvid #inkbg{display:none}
     buildBase();
   }
 
-  var lastDraw = 0;
+  var lastDraw = 0, loopOn = false;
+  function kick(){
+    if(loopOn || window.__inkOff) return;
+    loopOn = true;
+    lastDraw = 0;
+    requestAnimationFrame(frame);
+  }
+  window.__inkKick = kick;
   function frame(ts){
-    if(window.__inkOff){ lastDraw = 0; requestAnimationFrame(frame); return; }
+    if(window.__inkOff){ loopOn = false; return; }
     if(ts - lastDraw < 32){ requestAnimationFrame(frame); return; }
     var dt = lastDraw ? Math.min(34, ts - lastDraw) / 1000 : 0;
     lastDraw = ts;
@@ -1365,7 +1375,7 @@ body.has-bgvid #inkbg{display:none}
     rt = setTimeout(function(){ resize(); }, 180);
   });
 
-  requestAnimationFrame(frame);
+  kick();
 })();
 
 (function(){
@@ -1955,26 +1965,40 @@ function initWeekApp(){
       document.body.classList.add('has-bgvid');
       window.__inkOff = true;
     }
-    function useCanvas(){
+    function useCanvas(soft){
       live = false;
       document.body.classList.remove('has-bgvid');
+      if(!soft){ try { v.pause(); } catch(e){} }
       window.__inkOff = false;
+      if(window.__inkKick) window.__inkKick();
     }
     v.addEventListener('playing', useVideo);
-    v.addEventListener('error', useCanvas, true);
+    v.addEventListener('error', function(){ useCanvas(false); }, true);
     var srcEl = v.querySelector('source');
-    if(srcEl) srcEl.addEventListener('error', useCanvas);
+    if(srcEl){
+      var weak = window.innerWidth < 760 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+      if(weak) srcEl.setAttribute('src', 'assets/bg_loop_540.mp4');
+      srcEl.addEventListener('error', function(){
+        if((srcEl.getAttribute('src') || '').indexOf('540') < 0){
+          srcEl.setAttribute('src', 'assets/bg_loop_540.mp4');
+          try { v.load(); v.play().catch(function(){}); } catch(e){}
+        } else {
+          useCanvas(false);
+        }
+      });
+    }
     try { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); } catch(e){}
     function tryPlay(){
-      var p = v.play();
+      var p;
+      try { p = v.play(); } catch(e){ useCanvas(false); return; }
       if(p && p.catch) p.catch(function(){
-        var kick = function(){ try { v.muted = true; v.play().then(useVideo, useCanvas); } catch(e){} };
+        var kick = function(){ try { v.muted = true; v.play().then(useVideo, function(){ useCanvas(false); }); } catch(e){} };
         document.addEventListener('pointerdown', kick, {once:true});
         document.addEventListener('touchstart', kick, {once:true, passive:true});
       });
     }
     tryPlay();
-    setTimeout(function(){ if(!live && v.readyState < 2) useCanvas(); }, 7000);
+    setTimeout(function(){ if(!live && v.readyState < 2) useCanvas(true); }, 7000);
   })();
 
   var API = "https://week1-account-api.app.workbuddy.host";
