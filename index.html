@@ -605,7 +605,7 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
 </style>
 </head>
 <body class="locked">
-<video id="bgvid" class="bgvid" muted loop playsinline autoplay preload="auto" poster="assets/bg_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/bg_loop.mp4" type="video/mp4"></video>
+<video id="bgvid" class="bgvid" muted loop playsinline autoplay preload="auto" poster="https://week1-account-api.app.workbuddy.host/assets/bg_poster.jpg?sharecode=WPX52G62IY" aria-hidden="true" tabindex="-1"><source src="https://week1-account-api.app.workbuddy.host/assets/bg_loop.mp4?sharecode=WPX52G62IY" type="video/mp4"></video>
 <div class="bgveil" id="bgveil" aria-hidden="true"></div>
 <div class="gate" id="gate">
   <div class="gate-card" id="gateCard">
@@ -1975,18 +1975,7 @@ function initWeekApp(){
     v.addEventListener('playing', useVideo);
     v.addEventListener('error', function(){ useCanvas(false); }, true);
     var srcEl = v.querySelector('source');
-    if(srcEl){
-      var weak = window.innerWidth < 760 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-      if(weak) srcEl.setAttribute('src', 'assets/bg_loop_540.mp4');
-      srcEl.addEventListener('error', function(){
-        if((srcEl.getAttribute('src') || '').indexOf('540') < 0){
-          srcEl.setAttribute('src', 'assets/bg_loop_540.mp4');
-          try { v.load(); v.play().catch(function(){}); } catch(e){}
-        } else {
-          useCanvas(false);
-        }
-      });
-    }
+    if(srcEl) srcEl.addEventListener('error', function(){ useCanvas(false); });
     try { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); } catch(e){}
     function tryPlay(){
       var p;
