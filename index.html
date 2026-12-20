@@ -515,6 +515,7 @@ body.unlocked .chat-fab{display:inline-flex}
 .sd-send{flex:none;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--btn-grad);color:#fff;font-weight:800;font-size:.88em;cursor:pointer}
 .sd-send:disabled{opacity:.6}
 .sd-hint{font-size:.74em;color:var(--muted);line-height:1.65;margin:7px 0 0!important;flex:none}
+#sdHint:empty{display:none}
 .sd-note{flex:1;min-height:260px;width:100%;border:2px solid var(--line2);border-radius:13px;padding:10px 12px;font:1em/1.8 var(--sans);background:#fffdf8;color:var(--ink);resize:none;outline:none;box-sizing:border-box}
 .sd-note:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,138,118,.13)}
 .sd-note-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px;font-size:.78em;color:var(--muted)}
@@ -555,7 +556,7 @@ body.unlocked .chat-fab{display:inline-flex}
     <div class="gate-avatar" role="img" aria-label="哈基咪头像"></div>
     <div class="eyebrow">短剧剧本班 · 课后小册</div>
     <h2>先登录，再看小册</h2>
-    <p class="lead">第一次来，点“注册”；请使用班级群内昵称，密码自己设，一个字母或数字都行。</p>
+    <p class="lead">第一次来先点“注册”，用班级群昵称，密码一个字母或数字都行。</p>
     <div class="auth-tabs" role="tablist" aria-label="登录或注册">
       <span class="auth-pill" aria-hidden="true"></span>
       <button type="button" class="auth-tab on" id="tabLogin" role="tab" aria-selected="true">登录</button>
@@ -580,7 +581,7 @@ body.unlocked .chat-fab{display:inline-flex}
       </form>
     </div>
     <p class="gate-err" id="gateErr" role="alert"></p>
-    <p class="gate-note">目前开放第 1 周，后面每周接着更新。昵称请和班级群里保持一致，方便小助理认出你。公共设备用完，记得点左下角“退出登录”。</p>
+    <p class="gate-note">昵称和班级群里保持一致；公共设备用完点左下角退出。</p>
   </div>
 </div>
 <noscript><p style="padding:20px;text-align:center">需要在浏览器里开启 JavaScript，才能登录打开小册。</p></noscript>
@@ -613,16 +614,14 @@ body.unlocked .chat-fab{display:inline-flex}
       <input type="text" class="sd-input" id="sdInput" maxlength="300" placeholder="说点什么…最多 300 字" autocomplete="off">
       <button type="submit" class="sd-send" id="sdSend">发送</button>
     </form>
-    <p class="sd-hint" id="sdHint">登录的同学都能看到，发言请友善。</p>
+    <p class="sd-hint" id="sdHint"></p>
   </div>
   <div class="sd-pane" id="sdNotesPane" hidden>
-    <p class="sd-hint">只保存在这台设备，不上传、不同步；换手机或清浏览器记录就看不到。</p>
-    <textarea class="sd-note" id="sdNoteArea" placeholder="在这里记自己的学习笔记、作业草稿……输入会自动保存到本机。"></textarea>
-    <div class="sd-note-bar"><span id="sdNoteState">输入会自动保存到本机</span><button type="button" class="sd-small" id="sdNoteDown">下载 txt</button><button type="button" class="sd-small" id="sdNoteClear">清空</button></div>
-    <div class="sd-points" id="sdPointsBox">我的参与值 <b id="sdPoints">–</b>　<span>不排名，只给自己看：每天来看看、问一问、发一句言、小测首次全对，都有 1 到 3 分。</span></div>
+    <textarea class="sd-note" id="sdNoteArea" placeholder="在这里记学习笔记、作业草稿……自动存在这台设备。"></textarea>
+    <div class="sd-note-bar"><span id="sdNoteState">只存本机 · 自动保存</span><button type="button" class="sd-small" id="sdNoteDown">下载 txt</button><button type="button" class="sd-small" id="sdNoteClear">清空</button></div>
+    <div class="sd-points" id="sdPointsBox">我的参与值 <b id="sdPoints">–</b>　不排名，只自己看</div>
   </div>
   <div class="sd-pane" id="sdAskPane" hidden>
-    <p class="sd-hint ask-tip">先看录播和讲义；这里只答课上讲过的词、概念和位置，一次问一个点。回答带时间码，方便回看。</p>
     <div class="ask-msgs" id="askMsgs"><div class="sd-empty">问问课上的词，比如“一卡剧本是什么？”“付费卡点设在哪？”</div></div>
     <div class="ask-cap" id="askCap" hidden>
       <p id="askCapQ">先答一道小题：</p>
@@ -1502,7 +1501,6 @@ function initWeekApp(){
       ht.slice(0,10).forEach(function(t){list.appendChild(termCard(t));});
       hn.slice(0,10).forEach(function(n){list.appendChild(nodeCard(n));});
       res.appendChild(list);
-      res.appendChild(mk('p','lk-hint','都是课上讲过的原话。回看照时间码找，完整内容以录播和讲义为准。'));
     }
     input.addEventListener('input',function(){renderResults(input.value);});
     input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();renderResults(input.value);}});
@@ -2041,7 +2039,7 @@ function initWeekApp(){
   function noteKey(){ return 'w1_local_notes_v1_' + (currentUser || 'guest'); }
   function loadNotes(){
     try { sdNoteArea.value = localStorage.getItem(noteKey()) || ''; } catch(e){ sdNoteArea.value = ''; }
-    sdNoteState.textContent = sdNoteArea.value ? '已从本机读取' : '输入会自动保存到本机';
+    sdNoteState.textContent = sdNoteArea.value ? '已从本机读取' : '只存本机 · 自动保存';
     sdNoteClear.textContent = '清空';
   }
   function saveNotes(){
