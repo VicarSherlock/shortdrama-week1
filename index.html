@@ -485,6 +485,20 @@ body.hw-open{overflow:hidden}
 .hw-m-foot{font-size:.8em;color:var(--ink);line-height:1.7;margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line2)}
 @media(max-width:760px){.hw-modal{padding:16px 13px 12px;border-radius:20px}.hw-modal h3{font-size:1.28em}}
 
+/* ===== 顶栏同学昵称 / 作业模板单导出 ===== */
+.me-chip{display:inline-flex;align-items:center;gap:5px;max-width:200px;padding:4px 12px;border-radius:99px;background:#fff4e2;border:1.5px solid #e3b985;color:#8a4a1d;font-size:.78em;font-weight:700;line-height:1.55;white-space:nowrap}
+.me-chip[hidden]{display:none}
+.me-chip b{color:#a52a1e;font-weight:800;overflow:hidden;text-overflow:ellipsis;max-width:9em}
+.hw-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 6px;font-size:.86em;color:var(--ink)}
+.hw-meta label{font-weight:800;color:#8a4a1d}
+.hw-meta input{flex:1;min-width:110px;max-width:190px;border:1.5px solid var(--line2);border-radius:10px;padding:5px 9px;font-family:var(--sans);font-size:.94em;background:#fffdf8;color:var(--ink);outline:none}
+.hw-meta input:focus{border-color:#c6452c;box-shadow:0 0 0 3px rgba(198,71,42,.12)}
+.hw-cls{margin-left:auto;font-size:.8em;font-weight:700;color:#a52a1e;background:#fff4e2;border:1px solid #eccb92;border-radius:8px;padding:1px 8px;white-space:nowrap}
+@media(max-width:760px){
+  .me-chip{max-width:150px;font-size:.72em;padding:3px 9px}
+  .me-chip b{max-width:6.5em}
+}
+
 /* 账号登录门 */
 .gate{min-height:100vh;min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:clamp(18px,6vh,56px) 16px 24px;box-sizing:border-box}
 .gate-card{width:min(100%,500px);background:rgba(255,252,244,.93);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:2px solid var(--ink);border-radius:26px;padding:24px 24px 18px;box-shadow:0 22px 46px rgba(40,30,20,.18);text-align:center;position:relative;overflow:hidden}
@@ -514,6 +528,7 @@ body.hw-open{overflow:hidden}
 .gate-submit[disabled]{opacity:.66;cursor:wait}
 .gate-err{min-height:1.5em;color:var(--red);font-size:.84em;font-weight:800;margin:6px 0 0!important}
 .gate-note{font-size:.74em;color:var(--muted);margin:6px 0 0!important;line-height:1.7}
+.reg-hint{font-size:.78em;line-height:1.65;font-weight:700;color:#8a4a1d;background:#fff4e2;border:1.5px solid #eccb92;border-radius:10px;padding:5px 9px;margin:-1px 0 1px!important}
 .w1-wm{max-width:1080px;margin:0 auto;padding:6px 24px 22px;font-size:.72em;color:var(--muted);text-align:right;line-height:1.7}
 @media(max-width:760px){.w1-wm{padding:4px 14px 18px}}
 .gate-card.shake{animation:gateShake .38s ease}
@@ -613,7 +628,7 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
     <div class="gate-avatar" role="img" aria-label="哈基咪头像"></div>
     <div class="eyebrow">喜播教育 · 短剧剧本班 4 班</div>
     <h2>先登录，再看小册</h2>
-    <p class="lead">第一次来先点“注册”，用班级群昵称，密码一个字母或数字都行。</p>
+    <p class="lead">第一次来先点“注册”，用班级群昵称，设一个 1 到 8 位数字密码。</p>
     <div class="auth-tabs" role="tablist" aria-label="登录或注册">
       <span class="auth-pill" aria-hidden="true"></span>
       <button type="button" class="auth-tab on" id="tabLogin" role="tab" aria-selected="true">登录</button>
@@ -628,12 +643,15 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
         <button type="submit" class="gate-submit" id="loginSubmit">登录</button>
       </form>
       <form class="auth-form" id="registerForm" novalidate aria-hidden="true">
-        <label for="regUser">请使用班级群内昵称</label>
+        <label for="regUser">班级群内昵称（会显示在顶栏）</label>
         <input class="auth-input" id="regUser" type="text" maxlength="20" autocomplete="username" placeholder="和班级群里一样，2 到 20 个字">
-        <label for="regPass">密码（一个字母或数字都行）</label>
-        <div class="pw-wrap"><input class="auth-input" id="regPass" type="password" maxlength="64" autocomplete="new-password" placeholder="随意设一个密码"><button type="button" class="eye-btn" data-target="regPass">显示</button></div>
-        <label for="regPass2">再输一遍密码</label>
-        <input class="auth-input" id="regPass2" type="password" maxlength="64" autocomplete="new-password" placeholder="再输一遍">
+        <p class="reg-hint">这个昵称注册后会常驻在页面顶栏，请用班级群里的名字，别填真名。</p>
+        <label for="regPass">数字密码（1 到 8 位数字）</label>
+        <div class="pw-wrap"><input class="auth-input" id="regPass" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="比如 1234"><button type="button" class="eye-btn" data-target="regPass">显示</button></div>
+        <label for="regPass2">再输一遍数字密码</label>
+        <input class="auth-input" id="regPass2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="再输一遍">
+        <label for="regCapA">注册验证：<b id="regCapQ">正在出题…</b></label>
+        <input class="auth-input" id="regCapA" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="把小题的答案填在这里">
         <button type="submit" class="gate-submit" id="regSubmit">注册并进入</button>
       </form>
     </div>
@@ -1678,21 +1696,102 @@ function initWeekApp(){
   })();
 
 
-  // 本周作业：点剧名弹出写作引导单
+  // 本周作业：点剧名弹出模板单（填写、存草稿、导出作业图片）
   (function(){
     var modal=document.getElementById('hwModal'); if(!modal) return;
     var title=document.getElementById('hwMTitle'), closeBtn=document.getElementById('hwMClose');
     var areas=[0,1,2].map(function(i){return document.getElementById('hwP'+i);});
-    var msg=document.getElementById('hwMsg'), copyBtn=document.getElementById('hwCopy'), saveBtn=document.getElementById('hwSave');
+    var msg=document.getElementById('hwMsg'), copyBtn=document.getElementById('hwCopy'), saveBtn=document.getElementById('hwSave'), expBtn=document.getElementById('hwExport');
+    var nameInput=document.getElementById('hwName');
     var cur='', msgTimer=null;
     function key(suffix){return 'w1c_hw_'+cur+'_'+suffix;}
     function say(t,msec){ msg.textContent=t; clearTimeout(msgTimer); if(msec){ msgTimer=setTimeout(function(){ if(msg.textContent===t) msg.textContent=''; }, msec); } }
-    function loadDraft(){ areas.forEach(function(a,i){ var v=''; try{v=localStorage.getItem(key('p'+i))||'';}catch(e){} a.value=v; }); }
-    function saveDraft(){ areas.forEach(function(a,i){ try{localStorage.setItem(key('p'+i), a.value);}catch(e){} }); }
+    function loadDraft(){
+      areas.forEach(function(a,i){ var v=''; try{v=localStorage.getItem(key('p'+i))||'';}catch(e){} a.value=v; });
+      if(nameInput){
+        var n=''; try{ n=localStorage.getItem('w1_hw_name')||''; }catch(e){}
+        if(!n){ try{ n=localStorage.getItem('w1_last_nick_v1')||''; }catch(e){} }
+        if(n && !nameInput.value) nameInput.value=n;
+      }
+    }
+    function saveDraft(){
+      areas.forEach(function(a,i){ try{localStorage.setItem(key('p'+i), a.value);}catch(e){} });
+      if(nameInput){ var n=(nameInput.value||'').trim(); if(n){ try{ localStorage.setItem('w1_hw_name', n); }catch(e){} } }
+    }
+    function todayStr(){ var d=new Date(); return d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日'; }
+    function who(){ return (nameInput && (nameInput.value||'').trim()) || '（未填姓名）'; }
     function compose(){
-      var out=['第 1 周作业 · 我选《'+cur+'》'];
+      var out=['喜播教育 · 短剧剧本班 4 班  第 1 周作业'];
+      out.push('姓名：'+who()+'　日期：'+todayStr());
+      out.push('我选《'+cur+'》');
       areas.forEach(function(a,i){ var v=(a.value||'').trim(); out.push((i+1)+'. '+(v||'（还没写）')); });
       return out.join('\n');
+    }
+    function wrapLines(c, text, maxW){
+      var lines=[], paras=(text||'').replace(/\r/g,'').split('\n');
+      paras.forEach(function(p){
+        var curLine='';
+        for(var i=0;i<p.length;i++){
+          var ch=p[i];
+          if(curLine && c.measureText(curLine+ch).width > maxW){ lines.push(curLine); curLine=ch; }
+          else curLine+=ch;
+        }
+        lines.push(curLine);
+      });
+      return lines;
+    }
+    function exportImage(){
+      saveDraft();
+      var CW=1080, CH=1440;
+      var cv=document.createElement('canvas'); cv.width=CW; cv.height=CH;
+      var c=cv.getContext('2d');
+      var g=c.createLinearGradient(0,0,CW,CH);
+      g.addColorStop(0,'#fbf5e8'); g.addColorStop(.55,'#f6eedb'); g.addColorStop(1,'#efe6d3');
+      c.fillStyle=g; c.fillRect(0,0,CW,CH);
+      function blob(cx,cy,r,c0){ var rg=c.createRadialGradient(cx,cy,0,cx,cy,r); rg.addColorStop(0,c0); rg.addColorStop(1,'rgba(255,250,240,0)'); c.fillStyle=rg; c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fill(); }
+      blob(140,120,330,'rgba(199,117,31,.10)'); blob(960,1330,360,'rgba(52,112,110,.10)');
+      blob(900,180,250,'rgba(198,71,42,.07)');
+      c.strokeStyle='#a52a1e'; c.lineWidth=8; c.strokeRect(34,34,CW-68,CH-68);
+      c.strokeStyle='#d99a3c'; c.lineWidth=2.5; c.strokeRect(52,52,CW-104,CH-104);
+      var sans='"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+      var hand='"KaiTi","STKaiti","Noto Serif SC",serif';
+      c.textBaseline='alphabetic';
+      c.textAlign='center'; c.fillStyle='#a52a1e'; c.font='700 30px '+sans;
+      c.fillText('喜播教育 · 短剧剧本班 4 班', CW/2, 128);
+      c.fillStyle='#1d1c1e'; c.font='700 72px '+hand; c.fillText('第 1 周作业', CW/2, 232);
+      c.fillStyle='#6a6259'; c.font='400 28px '+sans; c.fillText('任选一部短剧，写下三个最吸引我的点', CW/2, 284);
+      c.textAlign='left'; c.fillStyle='#a52a1e'; c.font='700 36px '+hand; c.fillText('我选《'+cur+'》', 100, 360);
+      c.fillStyle='#1d1c1e'; c.font='400 27px '+sans; c.fillText('姓名：'+who(), 100, 412);
+      c.textAlign='right'; c.fillText('日期：'+todayStr(), CW-100, 412);
+      c.strokeStyle='rgba(165,42,30,.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(100,444); c.lineTo(CW-100,444); c.stroke();
+      var y=512;
+      areas.forEach(function(a,i){
+        var raw=(a.value||'').trim(), txt=raw||'（还没写）';
+        c.fillStyle='#a52a1e'; c.beginPath(); c.arc(124,y-9,22,0,Math.PI*2); c.fill();
+        c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='alphabetic'; c.font='700 25px '+sans; c.fillText(String(i+1), 124, y);
+        c.textAlign='left'; c.fillStyle=raw?'#1d1c1e':'#9a917f'; c.font='400 30px '+sans;
+        var lines=wrapLines(c, txt, CW-270);
+        var ly=y+11;
+        lines.forEach(function(ln){ c.fillText(ln, 168, ly); ly+=48; });
+        y=Math.max(y+86, ly+30);
+        if(y>CH-230) y=CH-230;
+      });
+      c.strokeStyle='rgba(165,42,30,.25)'; c.lineWidth=2; c.beginPath(); c.moveTo(100,CH-152); c.lineTo(CW-100,CH-152); c.stroke();
+      c.fillStyle='#6a6259'; c.font='400 24px '+sans; c.textAlign='left'; c.fillText('完整内容以录播课和讲义为准 · @喜播教育', 100, CH-102);
+      c.textAlign='right'; c.fillStyle='#a52a1e'; c.font='700 27px '+hand; c.fillText('哈基咪 · 40期4班小助理', CW-100, CH-102);
+      c.save(); c.translate(CW-124, 116); c.rotate(.06); c.fillStyle='#b23a2b'; c.fillRect(-28,-28,56,56);
+      c.fillStyle='#fbf1df'; c.font='700 23px '+hand; c.textAlign='center'; c.textBaseline='middle'; c.fillText('4班',0,1); c.restore();
+      var safeName=who().replace(/[\\/:*?"<>|\s]/g,'');
+      var fname='第1周作业_'+safeName+'_'+cur+'.png';
+      try{
+        cv.toBlob(function(blob){
+          if(!blob){ say('导出没成功，先点“复制文字”吧',2800); return; }
+          var url=URL.createObjectURL(blob);
+          var a=document.createElement('a'); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 2500);
+          say('已导出作业图片：发到小程序端或按班级通知提交',3200);
+        }, 'image/png');
+      }catch(e){ say('导出没成功，先点“复制文字”吧',2800); }
     }
     function openModal(name){
       cur=name; title.textContent='我选《'+name+'》'; loadDraft(); msg.textContent='';
@@ -1707,10 +1806,12 @@ function initWeekApp(){
     modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
     document.addEventListener('keydown', function(e){ if(e.key==='Escape' && modal.classList.contains('open')) closeModal(); });
     areas.forEach(function(a){ if(a) a.addEventListener('input', function(){ saveDraft(); }); });
+    if(nameInput) nameInput.addEventListener('input', saveDraft);
+    if(expBtn) expBtn.addEventListener('click', exportImage);
     if(copyBtn) copyBtn.addEventListener('click', function(){
       var text=compose();
       if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){ say('草稿已复制',1800); }, function(){ say('复制没成功，手动选中复制吧',2500); });
+        navigator.clipboard.writeText(text).then(function(){ say('文字已复制',1800); }, function(){ say('复制没成功，手动选中复制吧',2500); });
       } else { say('这个浏览器不支持一键复制',2500); }
     });
     if(saveBtn) saveBtn.addEventListener('click', function(){
@@ -1721,8 +1822,8 @@ function initWeekApp(){
         var old=''; try{ old=localStorage.getItem(nk)||''; }catch(e){}
         var block=compose();
         if(old.indexOf(block)<0){ try{ localStorage.setItem(nk, (old?old+'\n\n':'')+block); }catch(e){} }
-        say('已存进「我的笔记」', 2000);
-      } catch(e){ say('已存在草稿里', 2000); }
+        say('已存进「我的笔记」', 2200);
+      } catch(e){ say('已存在草稿里', 2200); }
     });
   })();
 
@@ -2005,6 +2106,8 @@ function initWeekApp(){
   var registerForm = document.getElementById('registerForm');
   var loginSubmit = document.getElementById('loginSubmit');
   var regSubmit = document.getElementById('regSubmit');
+  var regCapQ = document.getElementById('regCapQ'), regCapA = document.getElementById('regCapA');
+  var regCapId = '';
   var mode = 'login';
 
   function apiUrl(path){ return API + path + (path.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + encodeURIComponent(SHARE); }
@@ -2057,6 +2160,10 @@ function initWeekApp(){
       wm.textContent = '本页仅供 ' + username + ' 学习使用，请勿转发。';
       app.appendChild(wm);
     }
+    try {
+      var mc = document.getElementById('meChip'), mn = document.getElementById('meName');
+      if(mc){ if(username && mn){ mn.textContent = username; mc.hidden = false; } else { mc.hidden = true; } }
+    } catch(e) {}
     initSocial(username || '');
     api('/api/ping', {method:'POST'}).then(function(d){ if(d && typeof d.points === 'number') updatePoints(d.points); }).catch(function(){});
     window.scrollTo(0, 0);
@@ -2093,7 +2200,20 @@ function initWeekApp(){
     errEl.textContent = '';
     moveAuthPill();
     syncAuthHeight(true);
+    if(!isLogin) loadCaptcha();
     setTimeout(function(){ (isLogin ? document.getElementById('loginUser') : document.getElementById('regUser')).focus(); }, 120);
+  }
+  async function loadCaptcha(){
+    if(!regCapQ) return;
+    regCapQ.textContent = '正在出题…';
+    try {
+      var d = await api('/api/captcha');
+      regCapId = d.id || '';
+      regCapQ.textContent = d.q || '?';
+    } catch(e) {
+      regCapId = '';
+      regCapQ.textContent = '没加载出来，切一下页签重试';
+    }
   }
   function syncAuthHeight(animate){
     if(!authStage) return;
@@ -2147,17 +2267,22 @@ function initWeekApp(){
     var p1 = document.getElementById('regPass').value || '';
     var p2 = document.getElementById('regPass2').value || '';
     if(username.length < 2 || username.length > 20){ fail('昵称要 2 到 20 个字。'); return; }
-    if(!p1){ fail('密码先设一个，一个字母或数字都行。'); return; }
-    if(p1 !== p2){ fail('两次输入的密码不一样。'); return; }
+    if(!/^\d{1,8}$/.test(p1)){ fail('密码用 1 到 8 位数字，比如 1234。'); return; }
+    if(p1 !== p2){ fail('两次输入的数字密码不一样。'); return; }
+    var capA = (regCapA && regCapA.value || '').trim();
+    if(!regCapId){ loadCaptcha(); fail('验证小题还没出来，等一秒再点注册。'); return; }
+    if(!capA){ fail('把注册验证小题的答案填上。'); return; }
     errEl.textContent = '';
     busy(regSubmit, true, '正在注册…');
     try {
-      var data = await api('/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nickname: username, password: p1})});
+      var data = await api('/api/register', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nickname: username, password: p1, captcha_id: regCapId, captcha_answer: capA})});
       setToken(data.token || '');
       rememberNick(username);
       await enter();
     } catch(err) {
       fail(err.message === 'network' ? '网络没连上，检查一下网络再试。' : (err.message || '注册没有成功，请再试一次。'));
+      loadCaptcha();
+      if(regCapA) regCapA.value = '';
       busy(regSubmit, false);
     }
   });
