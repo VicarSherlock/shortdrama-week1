@@ -261,7 +261,11 @@ details.src[open] summary{border-bottom:1.5px solid var(--line);background:var(-
 .srcbody ol{margin:0;padding-left:1.3em}
 .srcbody li{margin:2px 0}
 .srcbody .note{color:var(--muted);font-size:.92em;margin:8px 0 0;border-top:1px dashed var(--line2);padding-top:6px}
-footer{margin-top:24px;padding:14px 0 8px;border-top:2px solid var(--line);font-size:.74em;color:var(--muted);line-height:1.8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{margin-top:24px;padding:14px 0 8px;border-top:2px solid var(--line);font-size:.74em;color:var(--muted);line-height:1.8}
+.foot-id{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.foot-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sig-seal{width:62px;height:62px;flex:none;transform:rotate(-2deg);filter:drop-shadow(0 1px 2px rgba(120,30,20,.22))}
+@media(max-width:520px){.sig-seal{width:50px;height:50px}}
 #topBtn{position:fixed;right:16px;bottom:18px;z-index:70;min-height:46px;padding:0 13px;border-radius:99px;border:2px solid var(--green);background:var(--paper);color:var(--green);font-weight:800;font-size:.76em;box-shadow:0 3px 12px rgba(30,40,30,.15);display:none}
 #topBtn.show{display:block}
 #tip{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:var(--green);color:#fff;border-radius:10px;padding:8px 15px;font-size:.8em;opacity:0;pointer-events:none;transition:.2s;z-index:95;max-width:88vw;text-align:center}
@@ -615,6 +619,9 @@ body.has-bgvid #inkbg{display:none}
 body.has-bgvid .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,250,240,.95)}
 body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .bgvid{transform:translateZ(0);backface-visibility:hidden}
+.bg-toggle{position:fixed;left:16px;bottom:18px;z-index:91;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line2);background:rgba(255,253,248,.94);color:var(--ink);font-size:.72em;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(30,30,30,.10);display:inline-flex;align-items:center}
+.bg-toggle[hidden]{display:none}
+body.unlocked .bg-toggle{bottom:66px}
 @media(max-width:760px){.bgvid{object-position:50% 46%}.bgveil{background:radial-gradient(ellipse 88% 70% at 50% 46%,rgba(250,246,235,.82) 0%,rgba(250,246,235,.66) 52%,rgba(250,246,235,.28) 82%,rgba(250,246,235,0) 100%)}}
 @media print{.bgvid,.bgveil{display:none!important}}
 
@@ -627,7 +634,7 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
   <div class="gate-card" id="gateCard">
     <div class="gate-avatar" role="img" aria-label="哈基咪头像"></div>
     <div class="eyebrow">喜播教育 · 短剧剧本班 4 班</div>
-    <h2>先登录，再看小册</h2>
+    <h2>登录后查看课程工具</h2>
     <p class="lead">第一次来先点“注册”，用班级群昵称，设一个 1 到 8 位数字密码。</p>
     <div class="auth-tabs" role="tablist" aria-label="登录或注册">
       <span class="auth-pill" aria-hidden="true"></span>
@@ -663,6 +670,7 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
 <div id="app" hidden></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <button type="button" id="logout" aria-label="退出登录">退出登录</button>
+<button type="button" id="bgToggle" class="bg-toggle" aria-pressed="false" hidden>暂停背景</button>
 <button type="button" id="chatFab" class="chat-fab" aria-controls="socialDrawer" aria-expanded="false">班级讨论</button>
 <div class="sd-mask" id="sdMask"></div>
 <aside class="social-drawer" id="socialDrawer" aria-hidden="true" aria-label="班级讨论与我的笔记">
@@ -697,7 +705,7 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
     <div class="sd-points" id="sdPointsBox">我的参与值 <b id="sdPoints">–</b>　不排名，只自己看</div>
   </div>
   <div class="sd-pane" id="sdAskPane" hidden>
-    <div class="ask-msgs" id="askMsgs"><div class="sd-empty">问问课上的词，比如“一卡剧本是什么？”“付费卡点设在哪？”</div></div>
+    <div class="ask-msgs" id="askMsgs"><div class="sd-empty">可询问课程概念或对应位置，例如“一卡剧本是什么”。</div></div>
     <div class="ask-cap" id="askCap" hidden>
       <p id="askCapQ">先答一道小题：</p>
       <div class="ask-cap-row"><input id="askCapA" inputmode="numeric" autocomplete="off" placeholder="填答案"><button type="button" id="askCapGo">确认</button><button type="button" id="askCapCancel">算了</button></div>
@@ -1117,12 +1125,12 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
     }
   }
   function drawSeal(){
-    var s = W < 560 ? 30 : 42;
-    var x = W - s - (W < 560 ? 12 : 26), y = H - s - (W < 560 ? 20 : 26);
+    var s = W < 560 ? 36 : 58;
+    var x = W < 560 ? 12 : 24, y = H - s - (W < 560 ? 20 : 26);
     bctx.save();
-    bctx.globalAlpha = .82;
+    bctx.globalAlpha = .86;
     bctx.fillStyle = '#b23a2b';
-    var r = s * .16;
+    var r = s * .12;
     bctx.beginPath();
     bctx.moveTo(x + r, y);
     bctx.arcTo(x + s, y, x + s, y + s, r);
@@ -1132,18 +1140,23 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
     bctx.closePath();
     bctx.fill();
     bctx.strokeStyle = 'rgba(255,246,228,.55)';
-    bctx.lineWidth = Math.max(1, s * .045);
-    bctx.strokeRect(x + s * .1, y + s * .1, s * .8, s * .8);
-    var chars = ['哈', '基', '咪'];
+    bctx.lineWidth = Math.max(1, s * .04);
+    bctx.strokeRect(x + s * .09, y + s * .09, s * .82, s * .82);
     bctx.fillStyle = '#fbf1df';
-    bctx.font = '700 ' + Math.round(s * .27) + 'px KaiTi, STKaiti, "Songti SC", serif';
+    bctx.font = '700 ' + Math.round(s * .235) + 'px KaiTi, STKaiti, "Songti SC", serif';
     bctx.textAlign = 'center';
     bctx.textBaseline = 'middle';
+    var rightCol = ['哈', '基', '咪'];
     for(var i = 0; i < 3; i++){
-      bctx.fillText(chars[i], x + s / 2, y + s * (.24 + i * .26));
+      bctx.fillText(rightCol[i], x + s * .69, y + s * (.22 + i * .28));
+    }
+    var leftCol = ['谨', '制'];
+    for(var k = 0; k < 2; k++){
+      bctx.fillText(leftCol[k], x + s * .31, y + s * (.35 + k * .30));
     }
     bctx.restore();
   }
+
   function buildBase(){
     baseCv.width = Math.max(1, Math.round(W));
     baseCv.height = Math.max(1, Math.round(H));
@@ -1569,20 +1582,20 @@ function initWeekApp(){
   var reds=$$('#reds input[data-red]');
   function saveReds(){var arr=[];reds.forEach(function(c){if(c.checked)arr.push(c.getAttribute('data-red'));});store.set('w1c_reds',JSON.stringify(arr));var n=arr.length,total=reds.length;var t=$('#redTxt');if(t)t.textContent='已记住 '+n+' / '+total;var bar=$('#redBar');if(bar)bar.style.width=(total?Math.round(n/total*100):0)+'%';}
   var savedReds=[];try{savedReds=JSON.parse(store.get('w1c_reds','[]'))||[]}catch(e){savedReds=[]}
-  reds.forEach(function(c){c.checked=savedReds.indexOf(c.getAttribute('data-red'))>=0;c.addEventListener('change',function(){saveReds();if(c.checked)tip('这条记下了，咱们绕着走。');});});
+  reds.forEach(function(c){c.checked=savedReds.indexOf(c.getAttribute('data-red'))>=0;c.addEventListener('change',function(){saveReds();if(c.checked)tip('已记录。');});});
   saveReds();
 
   var qs=$$('#quiz .q');var answered=0,correct=0;
   function upQuiz(){var c=$('#quizCount');if(c)c.textContent='已答 '+answered+' / '+qs.length;}
-  qs.forEach(function(q){var ans=parseInt(q.getAttribute('data-answer'),10);var opts=$$('.opt',q);var fb=$('.fb',q);opts.forEach(function(opt){opt.addEventListener('click',function(){if(q.getAttribute('data-done')==='1')return;q.setAttribute('data-done','1');var pick=parseInt(opt.getAttribute('data-i'),10);var ok=pick===ans;opt.classList.add(ok?'right':'wrong');if(ok){correct++;}else{opts.forEach(function(o){if(parseInt(o.getAttribute('data-i'),10)===ans)o.classList.add('right');});}opts.forEach(function(o){o.disabled=true;});answered++;upQuiz();fb.className='fb show '+(ok?'ok':'no');var rightText=opts[ans].innerText.replace(/^\s*[A-C]\s*/,'');fb.innerHTML=(ok?'<b>答对了。</b> ':'<b>再看一眼。</b> 正确答案：')+'<span>'+rightText+'</span>';if(answered===qs.length){var done=$('#quizDone');done.classList.add('show');done.textContent='结果：'+(correct===qs.length?'5 题全对，第一周的重点你抓住了。':(correct>=3?'答对 '+correct+' 题。答错的回上面看对应那张图。':'答对 '+correct+' 题。先回“六句话”再看一遍，然后重做。'));if(correct===qs.length){try{window.dispatchEvent(new CustomEvent('w1:quizperfect'));}catch(e){}}}});});});
-  var qr=$('#quizReset');if(qr)qr.addEventListener('click',function(){answered=0;correct=0;qs.forEach(function(q){q.removeAttribute('data-done');$$('.opt',q).forEach(function(o){o.classList.remove('right','wrong');o.disabled=false;});var fb=$('.fb',q);if(fb){fb.className='fb';fb.innerHTML='';}});var done=$('#quizDone');if(done){done.classList.remove('show');done.textContent='';}upQuiz();tip('可以重新点了。');});
+  qs.forEach(function(q){var ans=parseInt(q.getAttribute('data-answer'),10);var opts=$$('.opt',q);var fb=$('.fb',q);opts.forEach(function(opt){opt.addEventListener('click',function(){if(q.getAttribute('data-done')==='1')return;q.setAttribute('data-done','1');var pick=parseInt(opt.getAttribute('data-i'),10);var ok=pick===ans;opt.classList.add(ok?'right':'wrong');if(ok){correct++;}else{opts.forEach(function(o){if(parseInt(o.getAttribute('data-i'),10)===ans)o.classList.add('right');});}opts.forEach(function(o){o.disabled=true;});answered++;upQuiz();fb.className='fb show '+(ok?'ok':'no');var rightText=opts[ans].innerText.replace(/^\s*[A-C]\s*/,'');fb.innerHTML=(ok?'<b>答对了。</b> ':'<b>回答错误。</b>正确答案：')+'<span>'+rightText+'</span>';if(answered===qs.length){var done=$('#quizDone');done.classList.add('show');done.textContent='结果：'+(correct===qs.length?'5 题全对。':(correct>=3?'答对 '+correct+' 题。建议回看对应知识点。':'答对 '+correct+' 题。建议先复习“六句话”后再做。'));if(correct===qs.length){try{window.dispatchEvent(new CustomEvent('w1:quizperfect'));}catch(e){}}}});});});
+  var qr=$('#quizReset');if(qr)qr.addEventListener('click',function(){answered=0;correct=0;qs.forEach(function(q){q.removeAttribute('data-done');$$('.opt',q).forEach(function(o){o.classList.remove('right','wrong');o.disabled=false;});var fb=$('.fb',q);if(fb){fb.className='fb';fb.innerHTML='';}});var done=$('#quizDone');if(done){done.classList.remove('show');done.textContent='';}upQuiz();tip('已重置。');});
   upQuiz();
 
   var acts=$$('.actbox');
   var savedActs=[];try{savedActs=JSON.parse(store.get('w1c_acts','[]'))||[]}catch(e){savedActs=[]}
   function saveActs(){var arr=[];acts.forEach(function(c){if(c.checked)arr.push(c.getAttribute('data-act'));});store.set('w1c_acts',JSON.stringify(arr));var n=arr.length,total=acts.length;var c=$('#actCount');if(c)c.textContent='已完成 '+n+' / '+total+' 项';var bar=$('#actBar');if(bar)bar.style.width=(total?Math.round(n/total*100):0)+'%';}
-  acts.forEach(function(c){c.checked=savedActs.indexOf(c.getAttribute('data-act'))>=0;c.addEventListener('change',function(){saveActs();if(c.checked)tip('这件记下了。');});});
-  var ar=$('#actReset');if(ar)ar.addEventListener('click',function(){acts.forEach(function(c){c.checked=false;});saveActs();tip('清单清空了。');});
+  acts.forEach(function(c){c.checked=savedActs.indexOf(c.getAttribute('data-act'))>=0;c.addEventListener('change',function(){saveActs();if(c.checked)tip('已记录。');});});
+  var ar=$('#actReset');if(ar)ar.addEventListener('click',function(){acts.forEach(function(c){c.checked=false;});saveActs();tip('已清空。');});
   saveActs();
 
   var tb=$('#topBtn');
@@ -1777,8 +1790,16 @@ function initWeekApp(){
         if(y>CH-230) y=CH-230;
       });
       c.strokeStyle='rgba(165,42,30,.25)'; c.lineWidth=2; c.beginPath(); c.moveTo(100,CH-152); c.lineTo(CW-100,CH-152); c.stroke();
-      c.fillStyle='#6a6259'; c.font='400 24px '+sans; c.textAlign='left'; c.fillText('完整内容以录播课和讲义为准 · @喜播教育', 100, CH-102);
-      c.textAlign='right'; c.fillStyle='#a52a1e'; c.font='700 27px '+hand; c.fillText('哈基咪 · 40期4班小助理', CW-100, CH-102);
+      c.fillStyle='#6a6259'; c.font='400 24px '+sans; c.textAlign='left'; c.fillText('喜播教育 · 短剧剧本班 4 班', 186, CH-118);
+      c.fillStyle='#6a6259'; c.font='400 22px '+sans; c.fillText('完整内容以录播课和讲义为准 · @喜播教育', 186, CH-88);
+      /* 左下角 五字朱印：哈基咪谨制（右列哈基咪 / 左列谨制） */
+      c.save(); c.translate(104, CH-172); c.rotate(-.03);
+      c.fillStyle='#b23a2b'; c.fillRect(0,0,64,64);
+      c.strokeStyle='rgba(251,241,223,.55)'; c.lineWidth=2; c.strokeRect(5,5,54,54);
+      c.fillStyle='#fbf1df'; c.font='700 15px '+hand; c.textAlign='center'; c.textBaseline='middle';
+      c.fillText('哈',44,19); c.fillText('基',44,35); c.fillText('咪',44,51);
+      c.fillText('谨',20,27); c.fillText('制',20,47);
+      c.restore();
       c.save(); c.translate(CW-124, 116); c.rotate(.06); c.fillStyle='#b23a2b'; c.fillRect(-28,-28,56,56);
       c.fillStyle='#fbf1df'; c.font='700 23px '+hand; c.textAlign='center'; c.textBaseline='middle'; c.fillText('4班',0,1); c.restore();
       var safeName=who().replace(/[\\/:*?"<>|\s]/g,'');
@@ -2057,35 +2078,65 @@ function initWeekApp(){
 }
 
 (function(){
-  // 背景闭环视频：单路 6s 正放原生循环；播不了退回代码水墨
+  // 背景闭环视频：6s 正放循环，可暂停/播放（偏好存本机；系统减少动态时默认暂停）；播不了退回代码水墨
   (function(){
     var v = document.getElementById('bgvid');
     if(!v) return;
+    var btn = document.getElementById('bgToggle');
     var live = false;
-    function useVideo(){
-      if(live) return; live = true;
+    function setBtn(){
+      if(!btn) return;
+      if(!document.body.classList.contains('has-bgvid')){ btn.hidden = true; return; }
+      btn.hidden = false;
+      btn.textContent = v.paused ? '播放背景' : '暂停背景';
+      btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+    }
+    function showVideo(){
+      live = true;
       document.body.classList.add('has-bgvid');
       window.__inkOff = true;
+      setBtn();
     }
     function useCanvas(soft){
       live = false;
       document.body.classList.remove('has-bgvid');
       if(!soft){ try { v.pause(); } catch(e){} }
+      if(btn) btn.hidden = true;
       window.__inkOff = false;
       if(window.__inkKick) window.__inkKick();
     }
-    v.addEventListener('playing', useVideo);
+    var raw = null;
+    try { raw = localStorage.getItem('w1_bg_paused'); } catch(e){}
+    var prefReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var startPaused = (raw === '1') || (raw === null && prefReduce);
+    function startPlay(){
+      try {
+        var p = v.play();
+        if(p && p.catch) p.catch(function(){ showVideo(); setBtn(); });
+      } catch(e){ showVideo(); setBtn(); }
+    }
+    v.addEventListener('playing', function(){ showVideo(); setBtn(); });
+    v.addEventListener('play', function(){ showVideo(); setBtn(); });
+    v.addEventListener('pause', setBtn);
     v.addEventListener('error', function(){ useCanvas(false); }, true);
     var srcEl = v.querySelector('source');
     if(srcEl) srcEl.addEventListener('error', function(){ useCanvas(false); });
     try { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); } catch(e){}
-    var p;
-    try { p = v.play(); } catch(e){ useCanvas(false); return; }
-    if(p && p.catch) p.catch(function(){
-      var kick = function(){ try { v.muted = true; v.play().then(useVideo, function(){ useCanvas(false); }); } catch(e){} };
-      document.addEventListener('pointerdown', kick, {once:true});
-      document.addEventListener('touchstart', kick, {once:true, passive:true});
-    });
+    if(btn){
+      btn.addEventListener('click', function(){
+        if(v.paused){
+          try { localStorage.setItem('w1_bg_paused', '0'); } catch(e){}
+          startPlay();
+        } else {
+          try { localStorage.setItem('w1_bg_paused', '1'); } catch(e){}
+          v.pause();
+        }
+      });
+    }
+    v.addEventListener('loadeddata', function(){
+      if(startPaused){ try { v.pause(); } catch(e){} showVideo(); setBtn(); }
+      else startPlay();
+    }, {once:true});
     setTimeout(function(){ if(!live && v.readyState < 2) useCanvas(true); }, 7000);
   })();
 
@@ -2157,7 +2208,7 @@ function initWeekApp(){
     if(username){
       var wm = document.createElement('div');
       wm.className = 'w1-wm';
-      wm.textContent = '本页仅供 ' + username + ' 学习使用，请勿转发。';
+      wm.textContent = '登录账号：' + username + ' · 本页内容仅限本人学习使用，请勿转发。';
       app.appendChild(wm);
     }
     try {
@@ -2340,7 +2391,7 @@ function initWeekApp(){
   }
   function renderMsgs(list){
     sdMsgs.innerHTML = '';
-    if(!list || !list.length){ emptyBox('这里还没有留言。来说第一句吧。'); return; }
+    if(!list || !list.length){ emptyBox('暂无讨论内容。'); return; }
     list.forEach(function(m){
       var wrap = document.createElement('div'); wrap.className = 'sd-msg' + (m.mine ? ' mine' : '');
       var meta = document.createElement('div'); meta.className = 'sd-meta';
@@ -2489,7 +2540,7 @@ function initWeekApp(){
         .catch(function(err){
           if(err.status === 429 && err.need_captcha){
             pendingAsk = question;
-            showCap(err, '问得有点密，先答一道小题确认不是机器：');
+            showCap(err, '操作过于频繁，请完成验证：');
           } else {
             askBubble('assistant', err.status === 401 ? '登录已失效，刷新页面重新登录。' : (err.message === 'network' ? '网络没连上，稍后再试。' : (err.message || '问答暂时没打开，稍后再试。')), {err: true});
           }
