@@ -900,20 +900,15 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
 .bg-toggle[hidden]{display:none}
 /* v4：浮雕图层 / 节庆退出按钮 */
 .bg-toggle{display:none!important}
+/* 浮雕：乳白盲压常驻 + 鼠标掠过显鎏金与冷光 */
 .relief{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,#f8f1e1,#f1e4cc)}
 body.relief-on .relief{display:block}
 body.relief-on .bgvid{opacity:0!important}
-.relief svg{width:100%;height:100%;display:block}
-.relief .emb{filter:drop-shadow(2.4px 3px 1.2px rgba(105,68,32,.42)) drop-shadow(-1.5px -1.5px 1px rgba(255,252,240,.95))}
-.relief-dragon{animation:rdFloat 11s ease-in-out infinite alternate}
-@keyframes rdFloat{0%{transform:translateY(-8px) rotate(-.5deg)}100%{transform:translateY(10px) rotate(.5deg)}}
-.relief .rd-glow{stroke-dasharray:150 900;stroke-dashoffset:0;animation:rdFlow 9s linear infinite}
-@keyframes rdFlow{to{stroke-dashoffset:-1050}}
-.relief .koi{animation:koiBob 5.2s ease-in-out infinite alternate}
-.relief .koi.k2{animation-duration:4.4s;animation-delay:-1.4s}
-.relief .koi.k3{animation-duration:6.2s;animation-delay:-2.6s}
-@keyframes koiBob{0%{transform:translate(0,10px)}100%{transform:translate(-12px,-26px)}}
-@media(prefers-reduced-motion:reduce){.relief-dragon,.relief .koi,.relief .rd-glow{animation:none}}
+.relief-base,.relief-reveal{position:absolute;inset:0}
+.relief-base{background-image:var(--ri);background-size:cover;background-position:center;opacity:.9;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(150,118,70,.24))}
+.relief-reveal{opacity:0;transition:opacity .4s ease;-webkit-mask-image:radial-gradient(circle var(--mr,0px) at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.72) 45%,transparent 100%);mask-image:radial-gradient(circle var(--mr,0px) at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.72) 45%,transparent 100%)}
+.relief.revealing .relief-reveal{opacity:1}
+.rv-line{position:absolute;inset:0;background-image:var(--rg);background-size:cover;background-position:center;filter:drop-shadow(0 0 4px rgba(96,196,255,.38)) saturate(1.08)}
 body.unlocked #logout{display:inline-flex;align-items:center;gap:6px;left:16px;bottom:16px;min-height:42px;padding:0 16px 0 10px;border-radius:12px;border:1.5px solid #f0d08a;background:linear-gradient(135deg,#a52a1e,#c6452c 55%,#d99a3c);color:#fff6e0;font-family:var(--sans);font-size:.8em;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #7d1d14,0 8px 18px rgba(120,30,20,.28);cursor:pointer;z-index:92}
 body.unlocked #logout .knot{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px rgba(80,20,10,.35))}
 body.unlocked #logout:active{transform:translateY(2px);box-shadow:0 2px 0 #7d1d14,0 5px 12px rgba(120,30,20,.26)}
@@ -927,51 +922,9 @@ body.unlocked .bg-toggle{bottom:66px}
 <body class="locked">
 <video id="bgvid" class="bgvid" data-bg="v6" muted playsinline preload="auto" poster="https://week1-account-api.app.workbuddy.host/assets/bg_poster.jpg?sharecode=WPX52G62IY" aria-hidden="true" tabindex="-1"><source src="https://week1-account-api.app.workbuddy.host/assets/bg_loop.mp4?sharecode=WPX52G62IY" type="video/mp4"></video>
 <video id="bgvidAlt" class="bgvid" data-bg="v5" muted playsinline preload="auto" poster="https://week1-account-api.app.workbuddy.host/assets/bg_poster.jpg?sharecode=WPX52G62IY" aria-hidden="true" tabindex="-1"><source src="https://week1-account-api.app.workbuddy.host/assets/bg_loop_alt.mp4?sharecode=WPX52G62IY" type="video/mp4"></video>
-<div class="relief" id="reliefLayer" aria-hidden="true">
-<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="rPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9f2e2"/><stop offset=".55" stop-color="#f3e8d2"/><stop offset="1" stop-color="#eedfc6"/></linearGradient>
-    <linearGradient id="rGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1daa8"/><stop offset=".5" stop-color="#d9b273"/><stop offset="1" stop-color="#b98a4c"/></linearGradient>
-    <linearGradient id="rRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8b79c"/><stop offset="1" stop-color="#c98368"/></linearGradient>
-    <pattern id="rCloud" width="120" height="80" patternUnits="userSpaceOnUse"><path d="M10 58c8-14 28-16 38-4 6-10 22-10 28 2 10-4 20 2 22 10M70 30c6-8 18-8 24 0 8-2 14 2 16 8" fill="none" stroke="#d8bf96" stroke-width="2" opacity=".38"/></pattern>
-  </defs>
-  <rect width="1440" height="900" fill="url(#rPaper)"/>
-  <rect width="1440" height="900" fill="url(#rCloud)" opacity=".7"/>
-  <g class="emb">
-    <path d="M0 760 C180 700 300 800 470 760 C620 724 760 806 920 772 C1080 740 1240 800 1440 750 L1440 900 L0 900 Z" fill="url(#rGold)" opacity=".5"/>
-    <path d="M0 820 C200 780 340 850 520 820 C700 790 860 856 1040 822 C1200 792 1320 840 1440 810 L1440 900 L0 900 Z" fill="url(#rRed)" opacity=".38"/>
-    <path d="M40 846c60-26 120 26 180 0s120 26 180 0M1000 850c70-26 140 26 210 0s140 26 210 0" fill="none" stroke="#cc9d5e" stroke-width="3" opacity=".55" stroke-linecap="round"/>
-  </g>
-  <g class="relief-dragon emb" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(14,120) scale(.94)">
-    <path d="M120 760 C30 650 190 560 110 450 C40 350 190 250 120 160 C92 122 118 76 176 62" stroke="url(#rGold)" stroke-width="32"/>
-    <path d="M120 760 C30 650 190 560 110 450 C40 350 190 250 120 160 C92 122 118 76 176 62" stroke="#a8763f" stroke-width="2.6" stroke-dasharray="7 12" opacity=".5"/>
-    <path class="rd-glow" d="M120 760 C30 650 190 560 110 450 C40 350 190 250 120 160 C92 122 118 76 176 62" stroke="#fff3dc" stroke-width="7" opacity=".55"/>
-    <g transform="translate(176,62) rotate(8) scale(1.24)">
-      <path d="M-10 4 C26 -14 62 -6 84 16 C64 18 52 26 44 36 C28 26 8 26 -8 20 Z" fill="url(#rGold)" stroke="#c1945a" stroke-width="2"/>
-      <path d="M22 2 C18 -22 2 -38 -18 -44 C-2 -30 2 -14 6 -2" fill="url(#rGold)" stroke="#c1945a" stroke-width="2"/>
-      <path d="M40 0 C46 -20 62 -32 80 -34 C68 -22 64 -8 60 8" fill="url(#rGold)" stroke="#c1945a" stroke-width="2"/>
-      <circle cx="44" cy="14" r="3.2" fill="#8f3a2a"/>
-      <path d="M78 22 C96 24 108 32 116 44 M74 30 C88 40 92 52 92 64" stroke="#c1945a" stroke-width="2.4"/>
-    </g>
-    <path d="M90 322 l-26 -10 l22 20 M142 520 l28 -10 l-24 22 M84 640 l-24 8 l24 14" stroke="#c1945a" stroke-width="3.2" fill="url(#rGold)"/>
-    <path d="M40 300c18-24 54-22 66 2 16-18 46-14 52 8M206 420c14-18 42-18 52 2 14-12 36-8 40 8" stroke="#d5b383" stroke-width="3" opacity=".6"/>
-  </g>
-  <g class="relief-gate emb">
-    <g transform="translate(1110,250)">
-      <rect x="0" y="120" width="26" height="390" rx="6" fill="url(#rRed)"/>
-      <rect x="234" y="120" width="26" height="390" rx="6" fill="url(#rRed)"/>
-      <path d="M-50 126 C20 78 240 78 310 126 L304 160 C236 122 24 122 -44 160 Z" fill="url(#rGold)"/>
-      <path d="M-24 96 C40 66 220 66 284 96 L278 116 C214 92 46 92 -18 116 Z" fill="url(#rRed)"/>
-      <rect x="66" y="164" width="128" height="64" rx="10" fill="url(#rGold)"/>
-      <text x="130" y="210" text-anchor="middle" font-size="44" font-family="KaiTi,STKaiti,serif" font-weight="700" fill="#b4583f" opacity=".85">龙门</text>
-      <path d="M-26 510 C20 484 240 484 286 510 L292 540 C236 516 24 516 -32 540 Z" fill="url(#rGold)"/>
-    </g>
-    <g class="koi k1"><g transform="translate(1128,196) rotate(-32) scale(1.32)"><path d="M-48 0 C-26 -20 12 -20 36 0 C12 20 -26 20 -48 0 Z" fill="url(#rRed)"/><path d="M36 0 L64 -18 L58 0 L64 18 Z" fill="url(#rRed)"/><path d="M-8 -14 C-18 -30 -2 -34 4 -18 M-8 14 C-18 30 -2 34 4 18" fill="none" stroke="#d39c7f" stroke-width="3"/><circle cx="-26" cy="-4" r="2.4" fill="#7e3a28"/><path d="M-18 -8c8-10 22-10 30-2" fill="none" stroke="#f6e3c8" stroke-width="2.2" opacity=".7"/></g></g>
-    <g class="koi k2"><g transform="translate(1278,158) rotate(-46) scale(1.16)"><path d="M-48 0 C-26 -20 12 -20 36 0 C12 20 -26 20 -48 0 Z" fill="url(#rGold)"/><path d="M36 0 L64 -18 L58 0 L64 18 Z" fill="url(#rGold)"/><path d="M-8 -14 C-18 -30 -2 -34 4 -18 M-8 14 C-18 30 -2 34 4 18" fill="none" stroke="#c79c61" stroke-width="3"/><circle cx="-26" cy="-4" r="2.4" fill="#7e3a28"/></g></g>
-    <g class="koi k3"><g transform="translate(1352,236) rotate(-24) scale(1.04)"><path d="M-48 0 C-26 -20 12 -20 36 0 C12 20 -26 20 -48 0 Z" fill="url(#rRed)"/><path d="M36 0 L64 -18 L58 0 L64 18 Z" fill="url(#rRed)"/><circle cx="-26" cy="-4" r="2.4" fill="#7e3a28"/></g></g>
-    <path d="M820 810c46-20 92 20 138 0s92 20 138 0 92 20 138 0M880 844c40-16 80 16 120 0s80 16 120 0" fill="none" stroke="#caa063" stroke-width="3.2" opacity=".6" stroke-linecap="round"/>
-  </g>
-</svg>
+<div class="relief" id="reliefLayer" aria-hidden="true" style="--ri:url('https://week1-account-api.app.workbuddy.host/assets/relief_ivory.webp?sharecode=WPX52G62IY');--rg:url('https://week1-account-api.app.workbuddy.host/assets/relief_ink.webp?sharecode=WPX52G62IY')">
+  <div class="relief-base"></div>
+  <div class="relief-reveal"><div class="rv-line"></div></div>
 </div>
 <div class="bgveil" id="bgveil" aria-hidden="true"></div>
 <div class="gate" id="gate">
@@ -2844,6 +2797,36 @@ function initWeekApp(){
       tryPlay(activeV);
     }
     setTimeout(function(){ if(!live && activeV.readyState < 2) useCanvas(true); }, 7000);
+  })();
+
+  // 浮雕显影：鼠标掠过处乳白转鎏金与冷光
+  (function(){
+    var layer = document.getElementById('reliefLayer');
+    if(!layer) return;
+    var fine = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+    var raf = 0, px = 0, py = 0;
+    document.addEventListener('pointermove', function(e){
+      if(!fine || !document.body.classList.contains('relief-on')) return;
+      if(e.pointerType === 'touch') return;
+      px = e.clientX; py = e.clientY;
+      layer.style.setProperty('--mx', px + 'px');
+      layer.style.setProperty('--my', py + 'px');
+      layer.style.setProperty('--mr', '280px');
+      layer.classList.add('revealing');
+      if(!raf){ raf = requestAnimationFrame(function(){ raf = 0; }); }
+    }, {passive:true});
+    document.addEventListener('pointerleave', function(){ layer.classList.remove('revealing'); });
+    window.addEventListener('blur', function(){ layer.classList.remove('revealing'); });
+    // 进入浮雕模式时若已有鼠标位置，立即给一次显影
+    var obs = new MutationObserver(function(){
+      if(document.body.classList.contains('relief-on') && fine){
+        layer.style.setProperty('--mx', (px || window.innerWidth / 2) + 'px');
+        layer.style.setProperty('--my', (py || window.innerHeight / 2) + 'px');
+      } else {
+        layer.classList.remove('revealing');
+      }
+    });
+    obs.observe(document.body, {attributes:true, attributeFilter:['class']});
   })();
 
 // 所有按钮（抽屉页签、频道、发送、设置等）按压果冻回弹
