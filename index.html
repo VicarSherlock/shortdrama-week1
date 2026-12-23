@@ -776,6 +776,19 @@ html{scrollbar-color:#cfae82 transparent;scrollbar-width:thin}
 @media(max-width:760px){.hd-btn{font-size:.76em;padding:0 9px}.hd-export{width:34px;min-height:34px}}
 
 
+/* ===== v6：右下角设置悬浮球 / 向上左展开抽屉 / 导航滚轴 ===== */
+.set-fab{position:fixed;right:16px;bottom:16px;z-index:96;width:48px;height:48px;border-radius:50%;border:2px solid #f0d08a;background:linear-gradient(135deg,#a52a1e,#c6452c 55%,#d99a3c);color:#fff6e0;box-shadow:0 4px 0 #7d1d14,0 8px 20px rgba(120,30,20,.28);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease}
+.set-fab svg{width:22px;height:22px;fill:none;stroke:#fff6e0;stroke-width:2.3;stroke-linecap:round}
+.set-fab:hover{transform:translateY(-2px)}
+.set-fab[aria-expanded="true"]{transform:scale(1.05);box-shadow:0 0 0 3px rgba(240,208,138,.6),0 3px 0 #7d1d14,0 6px 16px rgba(120,30,20,.3)}
+.set-fab:active{transform:scale(.94)}
+.set-pop{position:fixed;right:74px;bottom:74px;top:auto;left:auto;margin:0;z-index:97;transform-origin:bottom right;transform:translate(20px,20px) scale(.88);visibility:hidden;pointer-events:none;opacity:0;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;box-shadow:6px 8px 0 rgba(198,71,42,.13),0 20px 44px rgba(40,30,20,.22)}
+.set-pop::-webkit-scrollbar{display:none}
+.set-pop.open{transform:translate(0,0) scale(1);visibility:visible;pointer-events:auto;opacity:1;transition:opacity .22s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility 0s linear 0s}
+.set-pop[hidden]{display:none}
+.navchips{scroll-behavior:auto}
+
+
 /* 账号登录门 */
 .gate{min-height:100vh;min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:clamp(18px,6vh,56px) 16px 24px;box-sizing:border-box}
 .gate-card{width:min(100%,500px);background:rgba(255,252,244,.93);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:2px solid var(--ink);border-radius:26px;padding:24px 24px 18px;box-shadow:0 22px 46px rgba(40,30,20,.18);text-align:center;position:relative;overflow:hidden}
@@ -2382,7 +2395,7 @@ function initWeekApp(){
 
   // 设置弹层：烟花开关与强度
   (function(){
-    var btn=document.getElementById('navSettings'), pop=document.getElementById('settingsPop');
+    var btn=document.getElementById('settingsFab'), pop=document.getElementById('settingsPop');
     if(!btn||!pop) return;
     var onEl=document.getElementById('setFxOn'), lvEl=document.getElementById('setFxLevel'), lvTxt=document.getElementById('setFxLevelTxt');
     function cfg(){ return (window.__fxGet && window.__fxGet()) || {on:true, level:2}; }
@@ -2444,6 +2457,19 @@ function initWeekApp(){
   if(navEl){
     navEl.addEventListener('scroll', updateNavEdges, {passive:true});
     window.addEventListener('resize', updateNavEdges);
+    // 竖向滚轮在导航条上转成横向滚动，保证能滚到最后一项
+    navEl.addEventListener('wheel', function(e){
+      var can = navEl.scrollWidth - navEl.clientWidth;
+      if(can <= 1) return;
+      var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if(!d) return;
+      var next = navEl.scrollLeft + d;
+      if((d > 0 && navEl.scrollLeft < can - 1) || (d < 0 && navEl.scrollLeft > 1)){
+        e.preventDefault();
+        navEl.scrollLeft = Math.max(0, Math.min(can, next));
+        updateNavEdges();
+      }
+    }, {passive:false});
     updateNavEdges();
   }
   var lastY = window.scrollY || 0, navLock = false, navUnlockTimer = null;
