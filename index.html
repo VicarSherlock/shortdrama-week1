@@ -807,6 +807,11 @@ body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;
 .navchips::-webkit-scrollbar{display:none}
 
 
+.hd-save-quick{flex:none;min-height:38px;padding:0 10px;border:1.5px solid #c6452c;border-radius:10px;background:#fff4e2;color:#a52a1e;font-family:var(--sans);font-size:.74em;font-weight:800;cursor:pointer;white-space:nowrap}
+.hd-save-quick:hover{background:#ffe9cf}
+.hd-save-quick:active{transform:scale(.96)}
+
+
 /* 账号登录门 */
 .gate{min-height:100vh;min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:clamp(18px,6vh,56px) 16px 24px;box-sizing:border-box}
 .gate-card{width:min(100%,500px);background:rgba(255,252,244,.93);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:2px solid var(--ink);border-radius:26px;padding:24px 24px 18px;box-shadow:0 22px 46px rgba(40,30,20,.18);text-align:center;position:relative;overflow:hidden}
@@ -2251,6 +2256,7 @@ function initWeekApp(){
     }
     if(resetBtn) resetBtn.addEventListener('click', function(){
       if(locked) return;
+      if(countSolved() > 0 && !window.confirm('重新洗牌会清空本轮答题进度，确定要重来吗？')) return;
       deck.classList.remove('shuffling');
       if(deck.style.display==='none'){
         reward.hidden=true; reward.classList.remove('show','partial');
@@ -3041,6 +3047,7 @@ function initWeekApp(){
     if(!res.ok){
       var err = new Error(data && data.error ? data.error : '请求没有成功，请稍后再试。');
       err.status = res.status;
+      err.data = data;
       err.need_captcha = !!(data && data.need_captcha);
       err.captcha = data && data.captcha ? data.captcha : null;
       throw err;
@@ -3164,9 +3171,19 @@ function initWeekApp(){
       await enter();
     } catch(err) {
       var lm = err.message === 'network' ? '网络没连上，检查一下网络再试。' : (err.message || '登录没有成功，请再试一次。');
-      if(err.status === 401) lm = lm + ' 还没注册过的话，先点上面「注册账号」。';
+      if(err.status === 429){
+        var sec = (err.data && err.data.retry_after) || 0;
+        lm = '试错次数太多，请 ' + (sec ? ('约 ' + sec + ' 秒后') : '稍后') + '再试；仍无法登录请联系班主任。';
+        if(sec > 0){
+          var left = sec, timer = setInterval(function(){
+            left--;
+            if(left <= 0){ clearInterval(timer); busy(loginSubmit, false, '登录'); }
+            else { busy(loginSubmit, true, left + ' 秒后再试'); }
+          }, 1000);
+        }
+      }
       fail(lm);
-      busy(loginSubmit, false);
+      if(err.status !== 429) busy(loginSubmit, false);
     }
   });
 
@@ -3475,6 +3492,8 @@ function initWeekApp(){
       quickEl.dataset.bound='1';
       quickEl.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); saveQuick(); } });
     }
+    var saveQuickBtn=document.getElementById('hdSaveQuick');
+    if(saveQuickBtn && !saveQuickBtn.dataset.bound){ saveQuickBtn.dataset.bound='1'; saveQuickBtn.addEventListener('click', function(){ saveQuick(); }); }
     if(exportEl && !exportEl.dataset.bound){
       exportEl.dataset.bound='1';
       exportEl.addEventListener('click', function(){
@@ -3530,6 +3549,7 @@ function initWeekApp(){
         var text = (sdInput.value || '').trim();
         if(!text){ sdHint.textContent = '先写点内容再发。'; return; }
         if(text.length > 300){ sdHint.textContent = '一次最多 300 个字。'; return; }
+        if(!window.confirm('这条内容将发布到 4 班「' + (CHANNEL_NAMES[currentChannel] || '综合') + '」讨论区，全班可见。确认发送吗？')){ return; }
         sdSend.disabled = true; sdHint.textContent = '正在发送…';
         try {
           await api('/api/messages', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({channel: currentChannel, text: text})});
