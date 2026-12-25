@@ -815,15 +815,15 @@ body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;
 /* v8 UX：导航滚轴左右箭头 + 折叠态常驻班级讨论/字号 + 48px 顶栏按钮 */
 .navwrap{position:relative;max-width:760px;margin:0 auto}
 @media(max-width:760px){.navwrap{max-width:none}}
-.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:38px;border-radius:9px;border:1.5px solid var(--line2);background:rgba(255,253,248,.96);color:var(--ink);font-size:24px;line-height:1;font-family:var(--sans);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(40,30,10,.10);transition:opacity .2s ease,transform .16s var(--ease),border-color .2s ease}
-.nav-arrow:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-50%) scale(1.06)}
+.nav-arrow{position:absolute;top:50%;margin-top:-19px;z-index:5;width:30px;height:38px;border-radius:9px;border:1.5px solid var(--line2);background:rgba(255,253,248,.96);color:var(--ink);font-size:24px;line-height:1;font-family:var(--sans);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(40,30,10,.10);transition:opacity .2s ease,transform .16s var(--ease),border-color .2s ease}
+.nav-arrow:hover{border-color:var(--teal);color:var(--teal);transform:scale(1.06)}
 .nav-arrow-l{left:4px}
 .nav-arrow-r{right:4px}
 .nav-arrow[hidden]{display:none}
 .navwrap .navchips{width:calc(100% - 76px);margin-left:38px;margin-right:auto;padding-left:4px;padding-right:4px}
-@media(max-width:760px){.navwrap .navchips{width:calc(100% - 68px);margin-left:34px}.nav-arrow{width:26px;height:34px;font-size:20px}}
+@media(max-width:760px){.navwrap .navchips{width:calc(100% - 68px);margin-left:34px}.nav-arrow{width:26px;height:34px;margin-top:-17px;font-size:20px}}
 /* 折叠态常驻入口：compact 时 .bar 仍收起，但在 navchips 右侧固定显示紧凑工具 */
-.compact-tools{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:6;align-items:center;gap:6px;padding:3px 5px;border-radius:12px;border:1.5px solid var(--line2);background:rgba(255,253,248,.97);box-shadow:0 3px 12px rgba(40,30,10,.12)}
+.compact-tools{display:none;position:absolute;right:8px;top:50%;margin-top:-24px;z-index:6;align-items:center;gap:6px;padding:3px 5px;border-radius:12px;border:1.5px solid var(--line2);background:rgba(255,253,248,.97);box-shadow:0 3px 12px rgba(40,30,10,.12)}
 .top.compact .compact-tools{display:inline-flex}
 .top.compact .navwrap .navchips{width:calc(100% - 336px)}
 .top.compact .nav-arrow-r{right:264px}
@@ -2137,8 +2137,8 @@ function initWeekApp(){
       {tag:'付费卡点', q:'短剧付费卡点通常设在什么位置？', o:['第 1 集开头交代人物时','情绪最满、事情刚变、结果尚未揭晓的节点','大结局播完之后','每集片尾字幕前固定 5 秒'], a:1, why:'付费卡点通常设在情绪最高、冲突刚升级、真相将揭未揭处；卡点集数会写进短剧概况。', src:'第 2 课 4:51；第 5 课 3:29'},
       {tag:'剧名', q:'短剧起名更接近下面哪种做法？', o:['越诗意朦胧越好','像小饭馆招牌，直白并带题材标签','只用一个生僻字','必须用英文'], a:1, why:'剧名要简单直白、自带题材标签，让人一眼猜出故事方向。', src:'第 5 课 1:38–2:23'},
       {tag:'体量', q:'目前短剧常见体量是哪两种？', o:['10 集以内或 200 集以上','20–30 集或 60–100 集','固定 50 集','只做单集'], a:1, why:'短剧体量常见两类：20 到 30 集，或 60 到 100 集左右。', src:'第 5 课 3:11–3:20'},
-      {tag:'破晓·开场', q:'《破晓》第 1 集用什么方法把观众带入悬疑？', o:['开场直接抛出尸检报告','先过催饭、买肉、包饺子的日常生活，再让饺子的异常露出来','第一句就是警笛声','用旁白介绍全部人物关系'], a:1, why:'前 50 秒是生活流；饺子端上桌后，怪味与不让女儿吃才把异常露出来——日常到异常的落差。', src:'《破晓》1–6 集拆解 · 第 1 集'},
-      {tag:'破晓·钩子', q:'《破晓》第 1 集集尾“难道这是人肉饺子？”这句的作用是？', o:['交代结局','集尾钩子：把悬念留在饭桌上','人物自我介绍','给第二集做广告'], a:1, why:'它既是公公的疑问，也是第 1 集的结尾钩子：前段只给“不是猪肉”，答案不落地，观众只能追下一集。', src:'《破晓》1–6 集拆解 · 第 1 集集尾钩子'},
+      {tag:'破晓·开场', q:'《破晓》第 1 集用什么方法把观众带入悬疑？', o:['开场直接抛出尸检报告','先过催饭、买肉、包饺子的日常生活，再让饺子的异常露出来','第一句就是警笛声','用旁白介绍全部人物关系'], a:1, why:'前 50 秒是生活流；饺子端上桌后，怪味与不让女儿吃才把异常露出来——日常到异常的反差。', src:'《破晓》1–6 集拆解 · 第 1 集'},
+      {tag:'破晓·钩子', q:'《破晓》第 1 集集尾“难道这是人肉饺子？”这句的作用是？', o:['交代结局','集尾钩子：把悬念留在饭桌上','人物自我介绍','给第二集做广告'], a:1, why:'它既是公公的疑问，也是第 1 集的结尾钩子：前段只给“不是猪肉”，答案先不揭晓，观众只能追下一集。', src:'《破晓》1–6 集拆解 · 第 1 集集尾钩子'},
       {tag:'破晓·题眼', q:'《破晓》第 2 集“他们不报警，我怎么从嫌疑人变成受害者呢”这句话的主要功能是？', o:['单纯展示女主口才好','点明全剧题眼，并展示女主的布局与心智','与主线无关的玩笑','交代反派的名字'], a:1, why:'这句把全剧题眼“受害者与嫌疑人身份互换”放上台面，同时立住女主的布局能力。', src:'《破晓》1–6 集拆解 · 题眼'},
       {tag:'破晓·半句真话', q:'《破晓》里甘雅说“因为这根本不是猪肉”，这属于哪种写法？', o:['把答案一次说完','半句真话吊悬念，让观众自己补全','人物自我介绍','与剧情无关的闲话'], a:1, why:'她只否认是猪肉，不解释是什么肉；半句真话把悬念吊住，观众自己往人肉上猜。', src:'《破晓》1–6 集拆解 · 第 1 集台词'},
       {tag:'风水天师·母题', q:'《风水天师》能热播，拆解里强调的组合是？', o:['全新题材加慢节奏长剧','熟情绪（民俗玄学）加新容器（民国、家国气运、AI 短剧 2 分钟）','只靠明星阵容','纯靠特效堆砌'], a:1, why:'熟情绪降低理解门槛，新容器做出差异，再用一句话把角色讲清；单元案加主线撑起系列化。', src:'《风水天师》拆解 · 剧本思维课'}
@@ -2627,7 +2627,7 @@ function initWeekApp(){
     [provEl,keyEl,modelEl].forEach(function(el){ if(el) el.addEventListener('change', saveByok); });
   })();
 
-  // 顶栏目录：滚动高亮 + 锚点精确落位 + 下滑收起/上滑出现
+  // 顶栏目录：滚动高亮 + 锚点精确定位 + 下滑收起/上滑出现
   var chipLinks = $$('.navchips a');
   var chipSecs = chipLinks.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
   var topEl = $('.top');
@@ -2746,7 +2746,7 @@ function initWeekApp(){
       spyNav();
     }
   });
-  // 所有页内锚点：自己算位置，标题落在顶栏下方
+  // 所有页内锚点：自己算位置，标题置于顶栏下方
   $$('a[href^="#"]').forEach(function(a){
     var href = a.getAttribute('href');
     if(!href || href === '#') return;
