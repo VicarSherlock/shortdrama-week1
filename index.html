@@ -816,7 +816,7 @@ body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;
 .navwrap{position:relative;max-width:760px;margin:0 auto}
 @media(max-width:760px){.navwrap{max-width:none}}
 .nav-arrow{position:absolute;top:50%;margin-top:-19px;z-index:5;width:30px;height:38px;border-radius:9px;border:1.5px solid var(--line2);background:rgba(255,253,248,.96);color:var(--ink);font-size:24px;line-height:1;font-family:var(--sans);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(40,30,10,.10);transition:opacity .2s ease,transform .16s var(--ease),border-color .2s ease}
-.nav-arrow:hover{border-color:var(--teal);color:var(--teal);transform:scale(1.06)}
+.nav-arrow:hover{border-color:var(--teal);color:var(--teal)}
 .nav-arrow-l{left:4px}
 .nav-arrow-r{right:4px}
 .nav-arrow[hidden]{display:none}
@@ -1833,8 +1833,8 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
 
   function addBlob(x, y, speed){
     var r = 128 + Math.min(54, speed * 0.04);
-    blobs.push({ x: x, y: y, r: r, age: 0, life: reduce ? 45 : 96, ph: Math.random() * 6.28 });
-    if(blobs.length > 56) blobs.shift();
+    blobs.push({ x: x, y: y, r: r, age: 0, life: reduce ? 60 : 130, ph: Math.random() * 6.28 });
+    if(blobs.length > 72) blobs.shift();
   }
 
   function render(nowT){
@@ -1866,7 +1866,8 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
     var bx = new Float32Array(blobs.length), by = new Float32Array(blobs.length), br = new Float32Array(blobs.length), ba = new Float32Array(blobs.length);
     for(var q = 0; q < blobs.length; q++){
       var B = blobs[q], bf = 1 - B.age / B.life;
-      bx[q] = B.x; by[q] = B.y; br[q] = B.r * (0.5 + 0.75 * bf); ba[q] = Math.pow(bf, 0.85);
+      var fadeIn = Math.min(1, B.age / 6);
+      bx[q] = B.x; by[q] = B.y; br[q] = B.r * (0.5 + 0.75 * bf); ba[q] = Math.pow(bf, 0.8) * fadeIn;
     }
     var ph0 = blobs[0].ph;
 
@@ -1884,10 +1885,10 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
           field += contrib;
           if(contrib > bestR){ bestR = contrib; ang = Math.atan2(dy, dx); wx = dx; wy = dy; }
         }
-        if(field < 0.09) continue;
+        if(field < 0.02) continue;
         var wobble = 0.86 + 0.14 * Math.sin(ang * 3 + t + ph0) + 0.08 * Math.sin(ang * 5 - t * 1.4);
         var liquid = Math.min(1, field * wobble * 1.15);
-        if(liquid < 0.05) continue;
+        if(liquid < 0.015) continue;
 
         var hx = mapX(sx), ix = Math.round(hx), iy = Math.round(hy);
         if(ix < 1 || ix >= HMAP_W - 1 || iy < 1 || iy >= HMAP_H - 1) continue;
@@ -1934,8 +1935,8 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
     if(lastPt){
       var dx = x - lastPt.x, dy = y - lastPt.y;
       var d = Math.sqrt(dx * dx + dy * dy);
-      if(d < 10 && (tt - lastPt.t) < 45) return;
-      var n = Math.min(6, Math.max(1, Math.round(d / 26)));
+      if(d < 2 && (tt - lastPt.t) < 40) return;
+      var n = Math.min(6, Math.max(1, Math.round(d / 22)));
       for(var i = 1; i <= n; i++) addBlob(lastPt.x + dx * (i / n), lastPt.y + dy * (i / n), d);
     } else addBlob(x, y, 0);
     lastPt = { x: x, y: y, t: tt };
@@ -1950,7 +1951,7 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
   obs.observe(document.body, {attributes:true, attributeFilter:['class']});
 })();
 
-/* 液态光标（FluidCursor 速度驱动斜边液态变形 + 惯性回正）+ 克制墨金涟漪点击 */
+/* 液态光标（FluidCursor 速度驱动斜边液态变形 + 惯性回正）+ 克制墨金涟漪点击；常驻渲染不频闪 */
 (function(){
   if(window.__pxReady) return;
   var cv = document.getElementById('fx');
@@ -1989,9 +1990,8 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
   window.addEventListener('resize', resizeFX);
 
   // 电脑端隐藏系统箭头，改由画布绘制柔和液态光标；输入框保留文本光标便于输入
-  var styleEl = null;
   if(fine && !reduce){
-    styleEl = document.createElement('style');
+    var styleEl = document.createElement('style');
     styleEl.textContent = '@media(pointer:fine){html.liquid-cursor,html.liquid-cursor *{cursor:none!important}html.liquid-cursor input,html.liquid-cursor textarea,html.liquid-cursor [contenteditable="true"]{cursor:text!important}}';
     document.head.appendChild(styleEl);
     document.documentElement.classList.add('liquid-cursor');
@@ -2005,15 +2005,16 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
 
   var running = false, lastTs = 0, lastBurst = -1e9;
   var ripples = [];
-  // 光标：位置即时 1:1 跟随；形变用弹簧（可中断、惯性回正）
-  var cur = { x: -100, y: -100, vis: false, st: 0, stV: 0, ang: 0, angV: 0, vx: 0, vy: 0, t: 0 };
-  var STIFF = 0.22, DAMP = 0.74; // 临界略欠阻尼，停下轻微回正不抖动
+  // 光标：位置即时 1:1 跟随；形变用连续弹簧，永远有一枚稳定水滴，不随速度阈值消失
+  var cur = { x: -100, y: -100, vis: false, st: 0, stV: 0, ang: 0, angV: 0, stTarget: 0, angTarget: 0, vx: 0, vy: 0, t: 0 };
+  var STIFF = 0.16, DAMP = 0.78;
 
+  function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
   function addRipple(x, y, force){
     if(!CFG.on) return false;
-    var now = (window.performance && performance.now) ? performance.now() : Date.now();
-    if(!force && (now - lastBurst) < 900) return false;
-    lastBurst = now;
+    var t = now();
+    if(!force && (t - lastBurst) < 900) return false;
+    lastBurst = t;
     ripples.push({ x: x, y: y, age: 0, life: 0.72 });
     start();
     return true;
@@ -2022,19 +2023,21 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
 
   document.addEventListener('pointermove', function(e){
     if(!CFG.on) return;
-    var now = (window.performance && performance.now) ? performance.now() : Date.now();
-    var dt = Math.max(8, now - (cur.t || now - 16));
+    var t = now();
+    var dt = Math.max(8, t - (cur.t || t - 16));
     var dx = e.clientX - cur.x, dy = e.clientY - cur.y;
     if(cur.vis){
-      cur.vx = dx / dt * 1000; cur.vy = dy / dt * 1000;
+      // 指数平滑速度，避免慢移时单帧抖动放大成频闪
+      var ivx = dx / dt * 1000, ivy = dy / dt * 1000;
+      cur.vx = cur.vx * 0.6 + ivx * 0.4;
+      cur.vy = cur.vy * 0.6 + ivy * 0.4;
     }
-    cur.x = e.clientX; cur.y = e.clientY; cur.t = now;
-    if(!cur.vis && e.pointerType !== 'touch'){ cur.vis = true; }
+    cur.x = e.clientX; cur.y = e.clientY; cur.t = t;
+    if(e.pointerType !== 'touch') cur.vis = true;
     var speed = Math.hypot(cur.vx, cur.vy);
-    // 目标拉伸量：速度越快越细长，斜边液态收拢
-    var target = Math.min(1, Math.max(0, (speed - 60) / 1100));
-    cur.stTarget = target;
-    if(speed > 40){ cur.angTarget = Math.atan2(cur.vy, cur.vx); }
+    // 目标拉伸量：低于起跳速度恒为 0（稳定圆润水滴），高速平滑拉长
+    cur.stTarget = Math.min(1, Math.max(0, (speed - 90) / 1200));
+    if(speed > 90) cur.angTarget = Math.atan2(cur.vy, cur.vx);
     start();
   }, {passive:true});
 
@@ -2042,32 +2045,29 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
     if(e.button !== undefined && e.button !== 0) return;
     addRipple(e.clientX, e.clientY, false);
   }, {passive:true});
-
   document.addEventListener('pointerleave', function(){ cur.vis = false; });
   window.addEventListener('blur', function(){ cur.vis = false; });
 
-  // 绘制柔和液态光标：静止圆润水滴，移动沿斜边拉伸成锥形，尾端柔化
+  // 稳定柔和液态水滴光标：静止是圆角水滴，快移沿运动方向拉成锥形，停下弹簧回正
   function drawCursor(){
     if(!fine || reduce || !CFG.on || !cur.vis) return;
-    // 弹簧推进形变与角度（可中断、惯性回正）
+    // 速度静默衰减 -> 目标拉伸平滑归零，不产生阈值跳变
+    cur.stTarget *= 0.9;
     cur.stV = (cur.stV + (cur.stTarget - cur.st) * STIFF) * DAMP;
     cur.st += cur.stV;
     var da = cur.angTarget - cur.ang;
     while(da > Math.PI) da -= TAU;
     while(da < -Math.PI) da += TAU;
-    cur.angV = (cur.angV + da * 0.18) * 0.72;
+    cur.angV = (cur.angV + da * 0.14) * 0.74;
     cur.ang += cur.angV;
-    // 速度回落，静止时拉伸自然归零
-    cur.stTarget *= 0.88;
-    cur.vx *= 0.82; cur.vy *= 0.82;
+    cur.vx *= 0.8; cur.vy *= 0.8;
 
     var st = Math.max(0, Math.min(1, cur.st));
-    var r = 7.2 - st * 1.4;                 // 头部圆润半径
-    var len = 6 + st * 34;                  // 液态拉伸长度
+    var r = 7 - st * 1.2;
+    var len = 5 + st * 32;
     ctx.save();
     ctx.translate(cur.x, cur.y);
     ctx.rotate(cur.ang);
-    // 柔和水滴轮廓：头部圆润，尾部沿斜边收成尖角
     ctx.beginPath();
     ctx.moveTo(r, 0);
     ctx.bezierCurveTo(r, r * 0.85, -r * 0.3, r * 1.05, -len, r * (0.28 - st * 0.22));
@@ -2080,10 +2080,9 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
     gr.addColorStop(1, rgba(VERM, 0.12 + 0.35 * st));
     ctx.fillStyle = gr;
     ctx.fill();
-    ctx.strokeStyle = rgba(INK, 0.28);
+    ctx.strokeStyle = rgba(INK, 0.26);
     ctx.lineWidth = 0.9;
     ctx.stroke();
-    // 头部一点暖光，柔和边角
     ctx.beginPath();
     ctx.arc(r * 0.15, 0, r * 0.42, 0, TAU);
     ctx.fillStyle = rgba(MIST, 0.85);
@@ -2091,24 +2090,21 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
     ctx.restore();
   }
 
-  // 克制墨金涟漪：单细环缓慢扩散 + 中心淡墨晕，无彩色、无发光、无多层
   function drawRipples(dt){
     for(var i = ripples.length - 1; i >= 0; i--){
       var rp = ripples[i];
       rp.age += dt / 60;
       if(rp.age >= rp.life){ ripples.splice(i, 1); continue; }
       var p = rp.age / rp.life;
-      var ease = 1 - Math.pow(1 - p, 3); // easeOut，苹果式先快后慢
+      var ease = 1 - Math.pow(1 - p, 3);
       var rad = 6 + ease * 34;
       var a = Math.pow(1 - p, 1.9) * 0.5;
       ctx.save();
-      // 中心一点极淡墨晕
       var gr = ctx.createRadialGradient(rp.x, rp.y, 0, rp.x, rp.y, 12 + ease * 10);
       gr.addColorStop(0, rgba(INK, a * 0.35));
       gr.addColorStop(1, rgba(INK, 0));
       ctx.fillStyle = gr;
       ctx.beginPath(); ctx.arc(rp.x, rp.y, 12 + ease * 10, 0, TAU); ctx.fill();
-      // 单道极细鎏金环
       ctx.strokeStyle = rgba(GOLD, a * 0.85);
       ctx.lineWidth = 1.1;
       ctx.beginPath(); ctx.arc(rp.x, rp.y, rad, 0, TAU); ctx.stroke();
@@ -2116,15 +2112,17 @@ window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELI
     }
   }
 
+  // 只要光标在页面内，rAF 常驻渲染，绝不因为形变趋零而擦除光标（消除频闪）
   function tick(ts){
     if(!lastTs) lastTs = ts;
     var dt = Math.min(2, (ts - lastTs) / 16.667);
     lastTs = ts;
     ctx.clearRect(0, 0, W, H);
-    drawCursor();
-    drawRipples(dt);
-    var active = ripples.length > 0 || (fine && !reduce && CFG.on && cur.vis && (Math.abs(cur.st) > 0.004 || Math.abs(cur.stV) > 0.004 || Math.abs(cur.angV) > 0.004));
-    if(active && running){ requestAnimationFrame(tick); }
+    if(CFG.on && !reduce){
+      drawCursor();
+      drawRipples(dt);
+    }
+    if(cur.vis && running){ requestAnimationFrame(tick); }
     else { running = false; ctx.clearRect(0, 0, W, H); }
   }
   function start(){ if(!running){ running = true; lastTs = 0; requestAnimationFrame(tick); } }
@@ -2351,7 +2349,7 @@ function initWeekApp(){
 
   var tb=$('#topBtn');
   window.addEventListener('scroll',function(){if(tb)tb.classList.toggle('show',window.scrollY>700);},{passive:true});
-  if(tb)tb.addEventListener('click',function(){if(topEl)topEl.classList.remove('compact','top-hidden');window.scrollTo({top:0,behavior:'smooth'});});
+  if(tb)tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
 
   // 本周作业倒计时（每周换作业时改这里的日期和标题即可）
@@ -2616,6 +2614,7 @@ function initWeekApp(){
   var chipLinks = $$('.navchips a');
   var chipSecs = chipLinks.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
   var topEl = $('.top');
+  if(topEl) topEl.classList.add('compact');
   var navEl = $('.navchips'), navPill = $('.navchips .chip-pill');
   function updateNavEdges(){
     if(!navEl) return;
@@ -2687,19 +2686,13 @@ function initWeekApp(){
   var lastY = window.scrollY || 0, navLock = false, navUnlockTimer = null;
   var fullTopH = 0;
   function measureFullTop(){
-    if(!topEl) return 0;
-    if(!topEl.classList.contains('compact')) return topEl.offsetHeight;
-    topEl.classList.add('no-anim'); topEl.classList.remove('compact');
-    var h = topEl.offsetHeight;
-    topEl.classList.add('compact'); void topEl.offsetWidth;
-    topEl.classList.remove('no-anim');
-    return h;
+    return topEl ? topEl.offsetHeight : 0;
   }
   function headerH(){ return topEl ? topEl.offsetHeight : 0; }
   function syncHeaderOffset(){
     if(!topEl) return;
-    if(!topEl.classList.contains('compact') || !fullTopH) fullTopH = measureFullTop();
-    document.documentElement.style.setProperty('--header-h', (fullTopH || 0) + 'px');
+    fullTopH = topEl.offsetHeight;
+    document.documentElement.style.setProperty('--header-h', fullTopH + 'px');
   }
   function moveNavPill(){
     if(!navEl || !navPill) return;
@@ -2723,9 +2716,9 @@ function initWeekApp(){
     chipLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id); });
     moveNavPill();
   }
-  function setHeaderHidden(hide){
+  function setHeaderHidden(){
     if(!topEl) return;
-    topEl.classList.toggle('compact', !!hide);
+    if(!topEl.classList.contains('compact')) topEl.classList.add('compact');
   }
   function scrollToId(id, smooth){
     var el = document.getElementById(id);
@@ -2933,7 +2926,7 @@ function initWeekApp(){
   document.addEventListener('pointerdown', function(e){
     var t = e.target && e.target.closest ? e.target.closest('button, .toolbtn, .navchips a, .sd-ch, .sd-tab') : null;
     if(!t || t.disabled) return;
-    if(t.closest('.qcard, .qp-opt, .opt, .hw-drama')) return;
+    if(t.closest('.qcard, .qp-opt, .opt, .hw-drama, .nav-arrow')) return;
     t.classList.remove('jelly'); void t.offsetWidth; t.classList.add('jelly');
   }, {passive:true});
   document.addEventListener('animationend', function(e){
