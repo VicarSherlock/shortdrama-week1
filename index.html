@@ -961,7 +961,7 @@ body.has-bgvid .bgvid.on{opacity:1}
 .gate .lead{margin-top:2px}
 .sd-channels{scrollbar-width:none!important;-ms-overflow-style:none!important;padding:2px 16px 4px!important;mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
 .sd-channels::-webkit-scrollbar{display:none!important}
-.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.80) 0%,rgba(250,246,235,.64) 46%,rgba(250,246,235,.24) 76%,rgba(250,246,235,0) 100%)}
+.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.46) 0%,rgba(250,246,235,.30) 46%,rgba(250,246,235,.09) 76%,rgba(250,246,235,0) 100%)}
 body.has-bgvid #inkbg{display:none}
 body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;backdrop-filter:saturate(170%) blur(22px)!important;background:rgba(255,251,243,.58)!important}
 body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -974,15 +974,18 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
 .relief{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(135deg,#f8f1e1,#f1e4cc)}
 body.relief-on .relief{display:block}
 body.relief-on .bgvid{opacity:0!important}
-.relief-base,.relief #reliefFx{position:absolute;inset:0;width:100%;height:100%}
-.relief-base{background-image:var(--rp);background-size:cover;background-position:center;opacity:.72}
-#reliefFx{z-index:1}
+.relief-base,.relief-ink,.relief #reliefFx,.relief #reliefShadow{position:absolute;inset:0;width:100%;height:100%}
+.relief-base{object-fit:cover;opacity:1}
+.relief-ink{background-image:var(--ri);background-size:cover;background-position:center;mix-blend-mode:multiply;opacity:.62;z-index:1}
+.relief-light{position:absolute;left:0;top:0;width:520px;height:520px;pointer-events:none;z-index:1;mix-blend-mode:soft-light;background:radial-gradient(closest-side,rgba(255,246,222,.55),rgba(255,246,222,.16) 46%,rgba(255,246,222,0) 78%);will-change:transform}
+#reliefShadow{z-index:3;mix-blend-mode:multiply}
+#reliefFx{z-index:4}
 body.unlocked #logout{display:inline-flex;align-items:center;gap:6px;left:16px;bottom:16px;min-height:42px;padding:0 16px 0 10px;border-radius:12px;border:1.5px solid #f0d08a;background:linear-gradient(135deg,#a52a1e,#c6452c 55%,#d99a3c);color:#fff6e0;font-family:var(--sans);font-size:.8em;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #7d1d14,0 8px 18px rgba(120,30,20,.28);cursor:pointer;z-index:92}
 body.unlocked #logout .knot{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px rgba(80,20,10,.35))}
 body.unlocked #logout:active{transform:translateY(2px);box-shadow:0 2px 0 #7d1d14,0 5px 12px rgba(120,30,20,.26)}
 body.has-bgvid .bg-toggle{display:none!important}
 body.unlocked .bg-toggle{bottom:66px}
-@media(max-width:760px){.bgvid{object-position:50% 46%}.bgveil{background:radial-gradient(ellipse 88% 70% at 50% 46%,rgba(250,246,235,.82) 0%,rgba(250,246,235,.66) 52%,rgba(250,246,235,.28) 82%,rgba(250,246,235,0) 100%)}}
+@media(max-width:760px){.bgvid{object-position:50% 46%}.bgveil{background:radial-gradient(ellipse 88% 70% at 50% 46%,rgba(250,246,235,.50) 0%,rgba(250,246,235,.34) 52%,rgba(250,246,235,.12) 82%,rgba(250,246,235,0) 100%)}}
 @media print{.bgvid,.bgveil{display:none!important}}
 
 </style>
@@ -990,8 +993,10 @@ body.unlocked .bg-toggle{bottom:66px}
 <body class="locked">
 <video id="bgvid" class="bgvid" data-bg="v6" muted playsinline preload="auto" poster="https://week1-account-api.app.workbuddy.host/assets/bg_poster.jpg?sharecode=WPX52G62IY" aria-hidden="true" tabindex="-1"><source src="https://week1-account-api.app.workbuddy.host/assets/bg_loop.mp4?sharecode=WPX52G62IY" type="video/mp4"></video>
 <video id="bgvidAlt" class="bgvid" data-bg="v5" muted playsinline preload="auto" poster="https://week1-account-api.app.workbuddy.host/assets/bg_poster.jpg?sharecode=WPX52G62IY" aria-hidden="true" tabindex="-1"><source src="https://week1-account-api.app.workbuddy.host/assets/bg_loop_alt.mp4?sharecode=WPX52G62IY" type="video/mp4"></video>
-<div class="relief" id="reliefLayer" aria-hidden="true" style="--rp:url('https://week1-account-api.app.workbuddy.host/assets/relief_plaster.webp?sharecode=WPX52G62IY')">
-  <div class="relief-base"></div>
+<div class="relief" id="reliefLayer" aria-hidden="true" style="--rp:url('https://week1-account-api.app.workbuddy.host/assets/relief_plaster.webp?sharecode=WPX52G62IY');--ri:url('https://week1-account-api.app.workbuddy.host/assets/relief_ink.webp?sharecode=WPX52G62IY')">
+  <canvas id="reliefBase" class="relief-base"></canvas>
+  <div class="relief-ink"></div>
+  <div class="relief-light" id="reliefLight"></div>
   <canvas id="reliefFx"></canvas>
 </div>
 </div>
@@ -1775,180 +1780,303 @@ body.unlocked .bg-toggle{bottom:66px}
 })();
 
 window.__RELIEF_API="https://week1-account-api.app.workbuddy.host";window.__RELIEF_SHARE="WPX52G62IY";
-/* 液态石膏浮雕：鼠标掠过留下有机流动的液态痕迹，浮雕随液面隆起、由乳白泛出深墨蓝鎏金，非圆形聚光灯 */
+/* 液态浮雕 v4 —— 描金玉雕底 + 墨线 + 液态薄光
+   1) 底纹：relief_height.png 当高度图现算法线，漫反射+高光+曲率AO，烘成一张有厚度的玉雕
+   2) 描线：relief_ink.webp 正片叠底压上去，线条清楚
+   3) 液态：鼠标掠过是一层薄液——一道游走的锐高光 + 一线淡影（screen/multiply 双层），不是塑料管
+   4) 随光：光标带一片淡柔光，弹簧跟随，全程平滑无跳变 */
 (function(){
   if(window.__reliefReady) return;
   var API = window.__RELIEF_API || '', SHARE = window.__RELIEF_SHARE || '';
-  var cv = document.getElementById('reliefFx');
-  if(!cv) return;
-  var ctx = cv.getContext('2d');
-  if(!ctx) return;
+  var fxCv = document.getElementById('reliefFx');
+  var baseCv = document.getElementById('reliefBase');
+  if(!fxCv) return;
+  var fctx = fxCv.getContext('2d');
+  if(!fctx) return;
   window.__reliefReady = true;
 
-  var HMAP_W = 0, HMAP_H = 0, height = null, gx = null, gy = null, loaded = false;
-  var W = 0, H = 0, DPR = 1;
-  var patch = document.createElement('canvas'), pctx = patch.getContext('2d');
-  var blobs = [], lastPt = null, raf = 0, lastT = 0;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* ============ 液态场 ============ */
+  var W = 0, H = 0, DPR = 1;
+  var FS = 3;
+  var fw = 0, fh = 0;
+  var field = new Float32Array(0);
+  var fcv = document.createElement('canvas'), fctx2 = fcv.getContext('2d');
+  var idata = null;
+  var raf = 0, lastT = 0, liquidSum = 0;
+  var lastPt = null;
+  var lightEl = document.getElementById('reliefLight');
+  var lx = 0, ly = 0, ltx = 0, lty = 0, lInit = false;
+
   function now(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
   function resize(){
-    DPR = Math.min(window.devicePixelRatio || 1, 1.25);
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(H * DPR));
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    [fxCv].forEach(function(c){
+      if(!c) return;
+      c.width = Math.max(1, Math.round(W * DPR));
+      c.height = Math.max(1, Math.round(H * DPR));
+      c.style.width = W + 'px'; c.style.height = H + 'px';
+    });
+    fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    FS = Math.max(2, Math.min(3, Math.round(W / 760)));
+    fw = Math.max(4, Math.ceil(W / FS));
+    fh = Math.max(4, Math.ceil(H / FS));
+    field = new Float32Array(fw * fh);
+    fcv.width = fw; fcv.height = fh;
+    idata = fctx2.createImageData(fw, fh);
+    if(!lInit){ lx = ltx = W * 0.5; ly = lty = H * 0.5; lInit = true; }
   }
   resize();
   window.addEventListener('resize', resize);
 
-  function loadHeight(){
-    var img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = function(){
-      var oc = document.createElement('canvas');
-      oc.width = HMAP_W = img.naturalWidth; oc.height = HMAP_H = img.naturalHeight;
-      var g = oc.getContext('2d');
-      g.drawImage(img, 0, 0);
-      var d = g.getImageData(0, 0, HMAP_W, HMAP_H).data;
-      height = new Float32Array(HMAP_W * HMAP_H);
-      for(var i = 0, p = 0; i < height.length; i++, p += 4) height[i] = d[p] / 255;
-      gx = new Float32Array(height.length); gy = new Float32Array(height.length);
-      for(var y = 1; y < HMAP_H - 1; y++){
-        for(var x = 1; x < HMAP_W - 1; x++){
-          var k = y * HMAP_W + x;
-          gx[k] = (height[k + 1] - height[k - 1]) * 0.5;
-          gy[k] = (height[k + HMAP_W] - height[k - HMAP_W]) * 0.5;
-        }
+  function splat(x, y, r, a){
+    var cx = x / FS, cy = y / FS, cr = Math.max(0.7, r / FS);
+    var x0 = Math.max(0, Math.floor(cx - cr)), x1 = Math.min(fw - 1, Math.ceil(cx + cr));
+    var y0 = Math.max(0, Math.floor(cy - cr)), y1 = Math.min(fh - 1, Math.ceil(cy + cr));
+    var r2 = cr * cr;
+    for(var j = y0; j <= y1; j++){
+      var dy = j + 0.5 - cy, dy2 = dy * dy;
+      for(var i = x0; i <= x1; i++){
+        var dx = i + 0.5 - cx, d2 = dx * dx + dy2;
+        if(d2 > r2) continue;
+        var u = 1 - Math.sqrt(d2) / cr;
+        var v = a * u * u * (3 - 2 * u);
+        var k = j * fw + i;
+        var nv = field[k] + v;
+        field[k] = nv > 1 ? 1 : nv;
       }
-      loaded = true;
-      start();
-    };
-    img.src = API + '/assets/relief_height.png?sharecode=' + SHARE;
-  }
-  loadHeight();
-
-  function mapX(sx){ var s = Math.max(W / HMAP_W, H / HMAP_H); return (sx - (W - HMAP_W * s) / 2) / s; }
-  function mapY(sy){ var s = Math.max(W / HMAP_W, H / HMAP_H); return (sy - (H - HMAP_H * s) / 2) / s; }
-  function mapS(){ return Math.max(W / HMAP_W, H / HMAP_H); }
-
-  function addBlob(x, y, speed){
-    var r = 128 + Math.min(54, speed * 0.04);
-    blobs.push({ x: x, y: y, r: r, age: 0, life: reduce ? 60 : 130, ph: Math.random() * 6.28 });
-    if(blobs.length > 72) blobs.shift();
+    }
   }
 
-  function render(nowT){
-    raf = 0;
-    if(!loaded || !document.body.classList.contains('relief-on')) return;
-    var dt = lastT ? Math.min(3, (nowT - lastT) / 16.67) : 1; lastT = nowT;
-    for(var b = blobs.length - 1; b >= 0; b--){
-      blobs[b].age += dt;
-      if(blobs[b].age >= blobs[b].life) blobs.splice(b, 1);
+  function evolve(dt){
+    var f = field, w = fw, h = fh, n = f.length;
+    var dec = Math.exp(-dt / 340);
+    var sum = 0;
+    for(var i = 0; i < n; i++){ f[i] *= dec; sum += f[i]; }
+    liquidSum = sum;
+    for(var j = 1; j < h - 1; j++){
+      var row = j * w;
+      for(var i2 = 1; i2 < w - 1; i2++){
+        var k = row + i2;
+        var avg = (f[k - 1] + f[k + 1] + f[k - w] + f[k + w]) * 0.25;
+        f[k] += (avg - f[k]) * 0.07;
+      }
     }
-    if(!blobs.length){ ctx.clearRect(0, 0, W, H); return; }
+  }
 
-    var minX = W, minY = H, maxX = 0, maxY = 0, maxR = 0;
-    for(var i = 0; i < blobs.length; i++){
-      var bl = blobs[i], f = 1 - bl.age / bl.life, rr = bl.r * (0.5 + 0.75 * f);
-      if(bl.x - rr < minX) minX = bl.x - rr;
-      if(bl.y - rr < minY) minY = bl.y - rr;
-      if(bl.x + rr > maxX) maxX = bl.x + rr;
-      if(bl.y + rr > maxY) maxY = bl.y + rr;
-      if(rr > maxR) maxR = rr;
-    }
-    var x0 = Math.max(0, Math.floor(minX - 24)), y0 = Math.max(0, Math.floor(minY - 24));
-    var x1 = Math.min(W, Math.ceil(maxX + 24)), y1 = Math.min(H, Math.ceil(maxY + 24));
-    var step = 2, pw = Math.ceil((x1 - x0) / step), ph = Math.ceil((y1 - y0) / step);
-    if(pw < 2 || ph < 2){ start(); return; }
-    if(patch.width !== pw || patch.height !== ph){ patch.width = pw; patch.height = ph; }
-    var out = pctx.createImageData(pw, ph), o = out.data;
-    var t = nowT * 0.0022;
-    var bx = new Float32Array(blobs.length), by = new Float32Array(blobs.length), br = new Float32Array(blobs.length), ba = new Float32Array(blobs.length);
-    for(var q = 0; q < blobs.length; q++){
-      var B = blobs[q], bf = 1 - B.age / B.life;
-      var fadeIn = Math.min(1, B.age / 6);
-      bx[q] = B.x; by[q] = B.y; br[q] = B.r * (0.5 + 0.75 * bf); ba[q] = Math.pow(bf, 0.8) * fadeIn;
-    }
-    var ph0 = blobs[0].ph;
-
-    for(var py = 0; py < ph; py++){
-      var sy = y0 + py * step, hy = mapY(sy);
-      for(var px = 0; px < pw; px++){
-        var sx = x0 + px * step;
-        var field = 0, bestR = 0, ang = 0, wx = 0, wy = 0;
-        for(var k = 0; k < blobs.length; k++){
-          var dx = sx - bx[k], dy = sy - by[k];
-          var d2 = dx * dx + dy * dy, rr = br[k];
-          if(d2 > rr * rr) continue;
-          var u = 1 - Math.sqrt(d2) / rr;
-          var contrib = u * u * ba[k];
-          field += contrib;
-          if(contrib > bestR){ bestR = contrib; ang = Math.atan2(dy, dx); wx = dx; wy = dy; }
+  /* 上色：亮层＝游走的锐高光；暗层＝一线淡影 */
+  function shade(){
+    var f = field, w = fw, h = fh, d = idata.data;
+    var Lx = -0.40, Ly = -0.56, Lz = 0.73;
+    var ln = Math.sqrt(Lx * Lx + Ly * Ly + Lz * Lz); Lx /= ln; Ly /= ln; Lz /= ln;
+    var Hx = Lx, Hy = Ly, Hz = Lz + 1;
+    var hn = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hn; Hy /= hn; Hz /= hn;
+    var AMP = 14.0, i4 = 0;
+    for(var j = 0; j < h; j++){
+      var row = j * w;
+      for(var i = 0; i < w; i++, i4 += 4){
+        var k = row + i;
+        var t = f[k];
+        if(t < 0.0035){
+          d[i4] = 0; d[i4 + 1] = 0; d[i4 + 2] = 0; d[i4 + 3] = 0;
+          continue;
         }
-        if(field < 0.02) continue;
-        var wobble = 0.86 + 0.14 * Math.sin(ang * 3 + t + ph0) + 0.08 * Math.sin(ang * 5 - t * 1.4);
-        var liquid = Math.min(1, field * wobble * 1.15);
-        if(liquid < 0.015) continue;
-
-        var hx = mapX(sx), ix = Math.round(hx), iy = Math.round(hy);
-        if(ix < 1 || ix >= HMAP_W - 1 || iy < 1 || iy >= HMAP_H - 1) continue;
-        var ki = iy * HMAP_W + ix;
-        var gxh = gx[ki] * 15, gyh = gy[ki] * 15;
-        var mag = Math.sqrt(gxh * gxh + gyh * gyh);
-        if(mag < 0.02) continue;
-        var nx = -gxh, ny = -gyh, nz = 1;
+        var hl = f[k - (i > 0 ? 1 : 0)], hr = f[k + (i < w - 1 ? 1 : 0)];
+        var hu = f[k - (j > 0 ? w : 0)], hd = f[k + (j < h - 1 ? w : 0)];
+        var gx = (hr - hl) * AMP, gy = (hd - hu) * AMP;
+        var nx = -gx, ny = -gy, nz = 1;
         var nl = Math.sqrt(nx * nx + ny * ny + nz * nz); nx /= nl; ny /= nl; nz /= nl;
-
-        var diff = Math.max(0, nx * -0.42 + ny * -0.5 + nz * 0.76);
-        var lx = -wx / (maxR + 30), ly = -wy / (maxR + 30), lz = 0.5;
-        var ll = Math.sqrt(lx * lx + ly * ly + lz * lz); lx /= ll; ly /= ll; lz /= ll;
-        var ldiff = Math.max(0, nx * lx + ny * ly + nz * lz);
-        var spec = Math.pow(Math.max(0, nx * -0.3 + ny * -0.36 + nz * 0.88), 16);
-        var lit = diff * 0.62 + ldiff * 0.38;
-        var relief = Math.min(1, mag * 1.45);
-
-        var colorMix = Math.pow(liquid, 0.7) * 0.98;
-        var ivory = 236 + 18 * lit + 26 * spec;
-        var r = ivory * (1 - colorMix) + (16 + 216 * lit + 44 * spec) * colorMix;
-        var g = ivory * (1 - colorMix) + (40 + 150 * lit + 32 * spec) * colorMix;
-        var b = ivory * (1 - colorMix) + (66 + 72 * lit + 22 * spec) * colorMix;
-        var a = Math.min(1, Math.pow(liquid, 0.75) * (0.45 + 0.55 * relief));
-        var oi = (py * pw + px) * 4;
-        o[oi] = Math.max(0, Math.min(255, r));
-        o[oi + 1] = Math.max(0, Math.min(255, g));
-        o[oi + 2] = Math.max(0, Math.min(255, b));
-        o[oi + 3] = Math.round(a * 255);
+        var diff = nx * Lx + ny * Ly + nz * Lz; if(diff < 0) diff = 0;
+        var sp = nx * Hx + ny * Hy + nz * Hz; if(sp < 0) sp = 0;
+        sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; // ^24
+        var body = t * 5.0; if(body > 1) body = 1;
+        // 迎光面泛金、背光面沉墨，脊线一道白热高光 —— 一条会走的金线
+        var m = (diff - 0.55) / 0.40; if(m < 0) m = 0; if(m > 1) m = 1;
+        m = m * m * (3 - 2 * m);
+        var lr = 22 + (214 - 22) * m + 250 * sp;
+        var lg = 32 + (168 - 32) * m + 244 * sp;
+        var lb = 46 + (92 - 46) * m + 226 * sp;
+        var la = body * 0.62 + sp * 0.34; if(la > 0.96) la = 0.96;
+        d[i4] = lr > 255 ? 255 : lr;
+        d[i4 + 1] = lg > 255 ? 255 : lg;
+        d[i4 + 2] = lb > 255 ? 255 : lb;
+        d[i4 + 3] = (la * 255) | 0;
       }
     }
-    pctx.putImageData(out, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(patch, x0, y0, pw * step, ph * step);
-    start();
+    fctx2.putImageData(idata, 0, 0);
   }
-  function start(){ if(!raf){ lastT = 0; raf = requestAnimationFrame(render); } }
+
+  function draw(){
+    fctx.clearRect(0, 0, W, H);
+    if(!field.length) return;
+    fctx.imageSmoothingEnabled = true;
+    if(fctx.imageSmoothingQuality) fctx.imageSmoothingQuality = 'high';
+    fctx.drawImage(fcv, 0, 0, fw, fh, 0, 0, W, H);
+  }
+
+  function frame(ts){
+    raf = 0;
+    if(!lastT) lastT = ts;
+    var dt = Math.min(48, ts - lastT); lastT = ts;
+    var k = 1 - Math.exp(-dt / 95);
+    lx += (ltx - lx) * k; ly += (lty - ly) * k;
+    if(lightEl){
+      lightEl.style.transform = 'translate3d(' + (lx - 260).toFixed(1) + 'px,' + (ly - 260).toFixed(1) + 'px,0)';
+    }
+    if(reduce){ draw(); return; }
+    evolve(dt);
+    shade();
+    draw();
+    var settled = Math.abs(ltx - lx) < 0.6 && Math.abs(lty - ly) < 0.6;
+    if(liquidSum > 0.02 || !settled) start();
+  }
+  function start(){ if(!raf) raf = requestAnimationFrame(frame); }
 
   document.addEventListener('pointermove', function(e){
-    if(!document.body.classList.contains('relief-on')) return;
     if(e.pointerType === 'touch') return;
-    var x = e.clientX, y = e.clientY, tt = now();
+    var x = e.clientX, y = e.clientY, t = now();
+    ltx = x; lty = y;
     if(lastPt){
       var dx = x - lastPt.x, dy = y - lastPt.y;
       var d = Math.sqrt(dx * dx + dy * dy);
-      if(d < 2 && (tt - lastPt.t) < 40) return;
-      var n = Math.min(6, Math.max(1, Math.round(d / 22)));
-      for(var i = 1; i <= n; i++) addBlob(lastPt.x + dx * (i / n), lastPt.y + dy * (i / n), d);
-    } else addBlob(x, y, 0);
-    lastPt = { x: x, y: y, t: tt };
+      var dtl = Math.max(8, t - lastPt.t);
+      if(d < 1.1 && dtl < 70){ lastPt.t = t; start(); return; }
+      var sp = d / dtl * 1000;
+      var n = Math.min(10, Math.max(1, Math.round(d / 11)));
+      var r = 11 + Math.min(14, sp * 0.020);
+      var a = Math.max(0.14, 0.28 - Math.min(0.10, sp * 0.00011));
+      for(var i = 1; i <= n; i++){
+        var u = i / n;
+        splat(lastPt.x + dx * u, lastPt.y + dy * u, r, a);
+      }
+    } else {
+      splat(x, y, 17, 0.18);
+    }
+    lastPt = { x: x, y: y, t: t };
     start();
-  }, {passive:true});
+  }, {passive: true});
   document.addEventListener('pointerleave', function(){ lastPt = null; });
   window.addEventListener('blur', function(){ lastPt = null; });
-  var obs = new MutationObserver(function(){
-    if(document.body.classList.contains('relief-on')) start();
-    else { blobs.length = 0; lastPt = null; ctx.clearRect(0, 0, W, H); }
+
+  /* ============ 浮雕底：高度图现算光照，烘一次 ============ */
+  var hmap = null, hw = 0, hh = 0, plaster = null, pw = 0, ph = 0;
+
+  function loadImg(src, onload){
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function(){ onload(im); };
+    im.onerror = function(){ onload(null); };
+    im.src = src;
+  }
+
+  function readGray(img, w, h){
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    var g = c.getContext('2d');
+    g.drawImage(img, 0, 0, w, h);
+    var d = g.getImageData(0, 0, w, h).data;
+    var out = new Float32Array(w * h);
+    for(var i = 0, p = 0; i < out.length; i++, p += 4){
+      out[i] = (d[p] * 0.299 + d[p + 1] * 0.587 + d[p + 2] * 0.114) / 255;
+    }
+    return out;
+  }
+
+  var bakeCv = null, bakeCtx = null, bakeImg = null, bakeRow = 0, bakeToken = 0;
+
+  function bake(){
+    if(!baseCv || !hmap) return;
+    bakeToken++;
+    var token = bakeToken;
+    bakeCv = document.createElement('canvas');
+    bakeCv.width = hw; bakeCv.height = hh;
+    bakeCtx = bakeCv.getContext('2d');
+    bakeImg = bakeCtx.createImageData(hw, hh);
+    bakeRow = 0;
+    bakeStep(token);
+  }
+
+  /* 分片烘：不卡主线程，一片一行地出 */
+  function bakeStep(token){
+    if(token !== bakeToken) return;
+    var w = hw, h = hh, d = bakeImg.data;
+    var Lx = -0.40, Ly = -0.58, Lz = 0.70;
+    var ln = Math.sqrt(Lx * Lx + Ly * Ly + Lz * Lz); Lx /= ln; Ly /= ln; Lz /= ln;
+    var Hx = Lx, Hy = Ly, Hz = Lz + 1;
+    var hn = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hn; Hy /= hn; Hz /= hn;
+    var STR = 34, AMB = 0.30, DIF = 0.92, AOS = 3.0;
+    var CHUNK = 120;
+    var yEnd = Math.min(h, bakeRow + CHUNK);
+    for(var y = bakeRow; y < yEnd; y++){
+      var yu = y > 0 ? y - 1 : 0, yd = y < h - 1 ? y + 1 : y;
+      var o = y * w * 4;
+      for(var x = 0; x < w; x++, o += 4){
+        var k = y * w + x;
+        var xl = x > 0 ? x - 1 : 0, xr = x < w - 1 ? x + 1 : x;
+        var hv = hmap[k];
+        var gx = (hmap[y * w + xr] - hmap[y * w + xl]) * 0.5;
+        var gy = (hmap[yd * w + x] - hmap[yu * w + x]) * 0.5;
+        var nx = -gx * STR, ny = -gy * STR, nz = 1;
+        var nl = Math.sqrt(nx * nx + ny * ny + nz * nz); nx /= nl; ny /= nl; nz /= nl;
+        var diff = nx * Lx + ny * Ly + nz * Lz; if(diff < 0) diff = 0;
+        var sp = nx * Hx + ny * Hy + nz * Hz; if(sp < 0) sp = 0;
+        sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; sp = sp * sp; // ^32
+        var lap = hv * 4 - (hmap[yu * w + x] + hmap[yd * w + x] + hmap[y * w + xl] + hmap[y * w + xr]);
+        var ao = 1 + lap * AOS;
+        if(ao < 0.44) ao = 0.44; if(ao > 1.14) ao = 1.14;
+        var tex = 1;
+        if(plaster){
+          var px = (x / w * pw) | 0, py = (y / h * ph) | 0;
+          if(px >= pw) px = pw - 1; if(py >= ph) py = ph - 1;
+          tex = 0.88 + 0.20 * plaster[py * pw + px];
+        }
+        var lit = AMB + diff * DIF;
+        var r = 246 * lit * ao * tex;
+        var gg = 238 * lit * ao * tex;
+        var b = 222 * lit * ao * tex;
+        var sh = 1 - ao; if(sh < 0) sh = 0; if(sh > 0.56) sh = 0.56;
+        r += (56 - r) * sh * 0.55;
+        gg += (72 - gg) * sh * 0.55;
+        b += (92 - b) * sh * 0.55;
+        var gm = (hv - 0.55) / 0.42; if(gm < 0) gm = 0; if(gm > 1) gm = 1;
+        gm = gm * gm * (3 - 2 * gm);
+        var gk = gm * (0.30 + 0.70 * sp) * 0.62;
+        r += (222 - r) * gk;
+        gg += (176 - gg) * gk;
+        b += (96 - b) * gk;
+        r += 255 * sp * 0.20; gg += 252 * sp * 0.20; b += 240 * sp * 0.20;
+        d[o] = r > 255 ? 255 : r < 0 ? 0 : r;
+        d[o + 1] = gg > 255 ? 255 : gg < 0 ? 0 : gg;
+        d[o + 2] = b > 255 ? 255 : b < 0 ? 0 : b;
+        d[o + 3] = 255;
+      }
+    }
+    bakeRow = yEnd;
+    if(bakeRow < h){
+      setTimeout(function(){ bakeStep(token); }, 0);
+      return;
+    }
+    bakeCtx.putImageData(bakeImg, 0, 0);
+    baseCv.width = hw; baseCv.height = hh;
+    baseCv.getContext('2d').drawImage(bakeCv, 0, 0);
+  }
+  loadImg(API + '/assets/relief_height.png?sharecode=' + SHARE, function(im){
+    if(!im) return;
+    hw = im.naturalWidth; hh = im.naturalHeight;
+    hmap = readGray(im, hw, hh);
+    bake();
   });
-  obs.observe(document.body, {attributes:true, attributeFilter:['class']});
+  loadImg(API + '/assets/relief_plaster.webp?sharecode=' + SHARE, function(im){
+    if(!im) return;
+    pw = im.naturalWidth; ph = im.naturalHeight;
+    plaster = readGray(im, pw, ph);
+    bake();
+  });
+
+  start();
 })();
 
 /* 液态光标（FluidCursor 速度驱动斜边液态变形 + 惯性回正）+ 克制墨金涟漪点击；常驻渲染不频闪 */
