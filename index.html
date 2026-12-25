@@ -2990,8 +2990,18 @@ function initWeekApp(){
   var bgImg = document.getElementById('reliefBgImg');
   if(bgImg){
     var show = function(){ bgImg.style.opacity = '1'; };
-    if(bgImg.complete && bgImg.naturalWidth) show();
-    else { bgImg.addEventListener('load', show, { once: true }); bgImg.addEventListener('error', show, { once: true }); }
+    var ready = function(){ return bgImg.complete && bgImg.naturalWidth > 0; };
+    if(ready()) show();
+    else {
+      bgImg.addEventListener('load', show, { once: true });
+      bgImg.addEventListener('error', show, { once: true });
+      // 兜底：有些情况下 load 已触发但 complete 仍为 false，轮询到解码完
+      var tries = 0;
+      var poll = setInterval(function(){
+        if(ready()){ show(); clearInterval(poll); }
+        else if(++tries > 120){ clearInterval(poll); show(); }
+      }, 250);
+    }
   }
 })();
     window.__bgPause = function(){};
