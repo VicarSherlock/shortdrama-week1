@@ -57,10 +57,10 @@ svg.ic{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke
 .sizer{position:relative;display:flex;align-items:center;gap:4px;background:rgba(251,245,233,.9);border:2px solid var(--line);border-radius:12px;padding:3px}
 .sizer .lbl{font-size:.7em;color:var(--muted);padding:0 6px 0 8px;position:relative;z-index:1}
 .sizer .seg-pill{position:absolute;top:3px;bottom:3px;left:0;width:0;background:var(--green);border-radius:8px;z-index:0;pointer-events:none;box-shadow:0 2px 6px rgba(20,20,20,.18);transition:transform .42s var(--ease),width .42s var(--ease)}
-.sizer button{position:relative;z-index:1;min-height:42px;padding:0 11px;border:0;background:transparent;border-radius:8px;font-size:.8em;font-weight:700;color:var(--muted);transition:color .28s var(--ease),transform .16s var(--ease)}
+.sizer button{position:relative;z-index:1;min-height:44px;padding:0 11px;border:0;background:transparent;border-radius:8px;font-size:.8em;font-weight:700;color:var(--muted);transition:color .28s var(--ease),transform .16s var(--ease)}
 .sizer button.on{background:transparent;color:#fff}
 .sizer button:active{transform:scale(.93)}
-.toolbtn{min-height:44px;padding:0 14px;border:2px solid var(--line2);background:var(--paper);border-radius:11px;font-size:.8em;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.toolbtn{min-height:48px;padding:0 15px;border:2px solid var(--line2);background:var(--paper);border-radius:11px;font-size:.8em;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .toolbtn.primary{background:var(--green);border-color:var(--green);color:#fff}
 .toolbtn.primary:hover{background:var(--green2);color:#fff;text-decoration:none}
 .navchips{position:relative;max-width:1120px;margin:0 auto;padding:6px 22px 8px;display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
@@ -796,10 +796,10 @@ body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;
 .top::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);pointer-events:none}
 .top .bar{justify-content:center;max-width:none}
 .top .tools{align-items:center}
-.top .toolbtn,.top .sizer{height:44px;min-height:44px;box-sizing:border-box}
+.top .toolbtn,.top .sizer{height:48px;min-height:48px;box-sizing:border-box}
 .top .sizer{padding:3px 4px;display:inline-flex;align-items:center}
 .top .sizer button{height:36px;min-height:36px;display:inline-flex;align-items:center}
-.top .toolbtn.discuss-btn,.top .toolbtn.primary{height:44px;min-height:44px}
+.top .toolbtn.discuss-btn,.top .toolbtn.primary{height:48px;min-height:48px}
 /* 导航滚轴：尾部留白，到头无虚显，拖拽可滚 */
 .navchips{padding-right:26px!important;scroll-padding-right:26px;--fr:0px;overflow-x:auto;overscroll-behavior-x:contain;cursor:grab}
 .navchips.dragging{cursor:grabbing;scroll-behavior:auto}
@@ -810,6 +810,31 @@ body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;
 .hd-save-quick{flex:none;min-height:38px;padding:0 10px;border:1.5px solid #c6452c;border-radius:10px;background:#fff4e2;color:#a52a1e;font-family:var(--sans);font-size:.74em;font-weight:800;cursor:pointer;white-space:nowrap}
 .hd-save-quick:hover{background:#ffe9cf}
 .hd-save-quick:active{transform:scale(.96)}
+
+
+/* v8 UX：导航滚轴左右箭头 + 折叠态常驻班级讨论/字号 + 48px 顶栏按钮 */
+.navwrap{position:relative;max-width:760px;margin:0 auto}
+@media(max-width:760px){.navwrap{max-width:none}}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:30px;height:38px;border-radius:9px;border:1.5px solid var(--line2);background:rgba(255,253,248,.96);color:var(--ink);font-size:24px;line-height:1;font-family:var(--sans);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(40,30,10,.10);transition:opacity .2s ease,transform .16s var(--ease),border-color .2s ease}
+.nav-arrow:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-50%) scale(1.06)}
+.nav-arrow-l{left:4px}
+.nav-arrow-r{right:4px}
+.nav-arrow[hidden]{display:none}
+.navwrap .navchips{width:calc(100% - 76px);margin-left:38px;margin-right:auto;padding-left:4px;padding-right:4px}
+@media(max-width:760px){.navwrap .navchips{width:calc(100% - 68px);margin-left:34px}.nav-arrow{width:26px;height:34px;font-size:20px}}
+/* 折叠态常驻入口：compact 时 .bar 仍收起，但在 navchips 右侧固定显示紧凑工具 */
+.compact-tools{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:6;align-items:center;gap:6px;padding:3px 5px;border-radius:12px;border:1.5px solid var(--line2);background:rgba(255,253,248,.97);box-shadow:0 3px 12px rgba(40,30,10,.12)}
+.top.compact .compact-tools{display:inline-flex}
+.top.compact .navwrap .navchips{width:calc(100% - 336px)}
+.top.compact .nav-arrow-r{right:264px}
+@media(max-width:560px){.top.compact .navwrap .navchips{width:calc(100% - 290px)}
+.top.compact .nav-arrow-r{right:216px}}
+.ct-btn,.ct-sizer button{min-height:38px;padding:0 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.72em;font-weight:700;cursor:pointer;white-space:nowrap}
+.ct-discuss{border-color:var(--teal);color:var(--teal);background:rgba(235,246,242,.9)}
+.ct-sizer{display:inline-flex;align-items:center;gap:3px}
+.ct-sizer button{padding:0 7px;border-color:transparent;background:transparent}
+.ct-sizer button.on{background:var(--btn-grad);color:#fff;border-color:transparent}
+@media(max-width:560px){.ct-btn,.ct-sizer button{font-size:.66em;padding:0 7px;min-height:34px}}
 
 
 /* 账号登录门 */
@@ -2072,9 +2097,13 @@ function initWeekApp(){
 
   var okSize={std:1,large:1,xlarge:1};
   var saved=store.get('w1c_size','large'); if(!okSize[saved]) saved='large';
-  function applySize(sz){document.documentElement.setAttribute('data-size',sz);$$('.sizer button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-size')===sz);});store.set('w1c_size',sz);if(typeof moveSizePill==='function')setTimeout(moveSizePill,0);}
-  $$('.sizer button').forEach(function(b){b.addEventListener('click',function(){applySize(b.getAttribute('data-size'));});});
+  function applySize(sz){document.documentElement.setAttribute('data-size',sz);$$('.sizer button, .ct-sizer button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-size')===sz);});store.set('w1c_size',sz);if(typeof moveSizePill==='function')setTimeout(moveSizePill,0);}
+  $$('.sizer button, .ct-sizer button').forEach(function(b){b.addEventListener('click',function(){applySize(b.getAttribute('data-size'));});});
   applySize(saved);
+  (function(){
+    var ct=document.getElementById('ctDiscuss');
+    if(ct) ct.addEventListener('click', function(){ var nd=document.getElementById('navDiscuss'); if(nd) nd.click(); });
+  })();
 
   var STEPS=[
     {t:'短剧概况：一张名片',d:'第一眼让收稿方知道：这是什么剧、多大体量、爽点在哪。',chips:['剧名','类型 / 体量','付费点','一句话亮点'],note:'剧名直白点，像路边小饭馆，一看就知道卖什么。'},
@@ -2609,10 +2638,19 @@ function initWeekApp(){
     var atEnd = navEl.scrollLeft + navEl.clientWidth >= navEl.scrollWidth - 1;
     navEl.classList.toggle('at-start', atStart);
     navEl.classList.toggle('at-end', atEnd);
+    var al=document.getElementById('navArrowL'), ar=document.getElementById('navArrowR');
+    if(al) al.hidden = atStart;
+    if(ar) ar.hidden = atEnd;
   }
   if(navEl){
     navEl.addEventListener('scroll', updateNavEdges, {passive:true});
+    var alBtn=document.getElementById('navArrowL'), arBtn=document.getElementById('navArrowR');
+    if(alBtn) alBtn.addEventListener('click', function(){ navEl.scrollBy({left:-Math.max(160,navEl.clientWidth*0.7),behavior:'smooth'}); });
+    if(arBtn) arBtn.addEventListener('click', function(){ navEl.scrollBy({left:Math.max(160,navEl.clientWidth*0.7),behavior:'smooth'}); });
+    updateNavEdges();
+    setTimeout(updateNavEdges, 300);
     window.addEventListener('resize', updateNavEdges);
+    if(window.ResizeObserver){ try{ new ResizeObserver(updateNavEdges).observe(navEl); }catch(e){} }
     // 竖向滚轮在导航条上转成横向滚动，保证能滚到最后一项
     navEl.addEventListener('wheel', function(e){
       var can = navEl.scrollWidth - navEl.clientWidth;
