@@ -847,7 +847,7 @@ body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;
 
 
 /* 账号登录门 */
-.gate{min-height:100vh;min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:clamp(18px,6vh,56px) 16px 24px;box-sizing:border-box}
+.gate{min-height:100vh;min-height:100dvh;z-index:2;display:flex;align-items:flex-start;justify-content:center;padding:clamp(18px,6vh,56px) 16px 24px;box-sizing:border-box}
 .gate-card{width:min(100%,500px);background:rgba(20,18,16,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:2px solid var(--ink);border-radius:26px;padding:24px 24px 18px;box-shadow:0 22px 46px rgba(40,30,20,.18);text-align:center;position:relative;overflow:hidden}
 .gate-card::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;background:radial-gradient(circle,rgba(199,117,31,.22),transparent 65%);pointer-events:none}
 .gate .eyebrow{margin-bottom:7px}
@@ -961,7 +961,7 @@ body.has-bgvid .bgvid.on{opacity:1}
 .gate .lead{margin-top:2px}
 .sd-channels{scrollbar-width:none!important;-ms-overflow-style:none!important;padding:2px 16px 4px!important;mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
 .sd-channels::-webkit-scrollbar{display:none!important}
-.bgveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.14) 0%,rgba(250,246,235,.09) 46%,rgba(250,246,235,.04) 76%,rgba(250,246,235,0) 100%)}
+.bgveil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 44%,rgba(250,246,235,.14) 0%,rgba(250,246,235,.09) 46%,rgba(250,246,235,.04) 76%,rgba(250,246,235,0) 100%)}
 body.has-bgvid #inkbg{display:none}
 body.has-bgvid .top{-webkit-backdrop-filter:saturate(170%) blur(22px)!important;backdrop-filter:saturate(170%) blur(22px)!important;background:rgba(255,251,243,.58)!important}
 body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -971,7 +971,7 @@ body.has-bgvid .gate-card{-webkit-backdrop-filter:none!important;backdrop-filter
 /* v4：浮雕图层 / 节庆退出按钮 */
 .bg-toggle{display:none!important}
 /* ===== 深色系 · 磨砂黑底 + 金丝龙纹 + 锦鲤（live2D 式多图层叠合）===== */
-.relief{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#060608}
+.relief{display:none;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:#060608}
 body.relief-on .relief{display:block}
 body.relief-on .bgvid{opacity:0!important}
 .relief-layer{position:absolute;pointer-events:none;will-change:transform}
