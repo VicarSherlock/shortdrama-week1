@@ -1105,6 +1105,40 @@ body.has-bgvid .top{background:rgba(10,20,19,.86)!important}
 footer .foot-id{border-top-color:rgba(201,164,92,.28)!important}
 .w1-wm{color:rgba(239,230,212,.55)!important}
 #topBtn,#parallaxStill,#logout{border-color:rgba(201,164,92,.4)!important}
+
+/* ===== 2026-12-31 水底游鱼 + 玻璃罩 ===== */
+#reliefBgImg{filter:blur(3px) brightness(.58) saturate(.9);transform:scale(1.06);transform-origin:62% 48%}
+.qy-water{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.qy-caustics{position:absolute;inset:-12%;opacity:.6;mix-blend-mode:screen;pointer-events:none;
+  background:
+    radial-gradient(38% 28% at 62% 22%, rgba(120,180,164,.16), transparent 62%),
+    radial-gradient(30% 24% at 80% 58%, rgba(201,164,92,.11), transparent 62%),
+    radial-gradient(46% 30% at 28% 80%, rgba(110,154,142,.11), transparent 65%);
+  animation:qyCau 24s ease-in-out infinite alternate}
+@keyframes qyCau{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-2.5%,1.8%,0) scale(1.06)}}
+.qy-fish{position:absolute;pointer-events:none;will-change:transform;transform-origin:50% 50%}
+.qy-fish img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.qy-fish-group{left:1.5vw;top:9vh;width:16vw;opacity:.4;filter:blur(2.2px) saturate(.85)}
+.qy-fish-left{left:-4vw;bottom:5vh;width:27vw;opacity:.5;filter:blur(1.2px) saturate(.9)}
+.qy-fish-right{right:26vw;bottom:-9vh;width:24vw;opacity:.46;filter:blur(.8px) saturate(.92)}
+.qy-fish-diag{right:-4vw;top:11vh;width:44vw;max-width:680px;opacity:.92;filter:drop-shadow(0 26px 46px rgba(0,0,0,.5))}
+.qy-glass{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(214,236,229,.065) 0%,rgba(214,236,229,.022) 20%,rgba(0,0,0,0) 44%,rgba(0,0,0,.18) 100%),
+    radial-gradient(58% 42% at var(--gx,72%) var(--gy,26%), rgba(238,246,240,.075), transparent 66%);
+  box-shadow:inset 0 1px 0 rgba(235,245,240,.10), inset 0 0 160px rgba(0,0,0,.30)}
+.qy-glass::before{content:"";position:absolute;top:-25%;bottom:-25%;left:-45%;width:44%;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.03) 34%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 66%,transparent 100%);
+  transform:skewX(-16deg);filter:blur(2px);animation:qyGlare 18s linear infinite;opacity:.8}
+@keyframes qyGlare{0%{left:-45%}55%{left:118%}100%{left:118%}}
+.qy-glass::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(105deg,rgba(255,255,255,.016) 0 1px,transparent 1px 92px);opacity:.5}
+body.qy-still .qy-caustics,body.qy-still .qy-glass::before{animation:none!important}
+body.qy-still .qy-glass::before{left:54%}
+@media (max-width:760px){
+  .qy-fish-diag{right:-16vw;top:6vh;width:82vw;opacity:.72}
+  .qy-fish-group,.qy-fish-left,.qy-fish-right{display:none}
+}
+@media (prefers-reduced-motion:reduce){.qy-caustics,.qy-glass::before{animation:none!important}}
 </style>
 <script>try{if(localStorage.getItem("w1_account_token_v1"))document.documentElement.classList.add("resuming");}catch(e){}</script>
 </head>
@@ -1115,6 +1149,14 @@ footer .foot-id{border-top-color:rgba(201,164,92,.28)!important}
   <div class="relief-layer relief-bg" id="reliefBg"><img id="reliefBgImg" src="assets/qingya/bg_wide.webp" alt="" decoding="async" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s var(--ease)"></div>
   <div class="relief-layer relief-dragon" id="reliefDragon"><img src="assets/dark/layer_dragon.webp" alt="" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"></div>
   <div class="relief-layer relief-koi" id="reliefKoi"><img src="assets/dark/layer_koi.webp" alt="" loading="lazy" decoding="async" style="width:100%;height:auto;display:block"></div>
+  <div class="qy-water" aria-hidden="true">
+    <div class="qy-caustics"></div>
+    <div class="qy-fish qy-fish-group"><img src="assets/qingya/_live/fish_group_t.webp" alt="" decoding="async"></div>
+    <div class="qy-fish qy-fish-left"><img src="assets/qingya/_live/fish_left_t.webp" alt="" decoding="async"></div>
+    <div class="qy-fish qy-fish-right"><img src="assets/qingya/_live/fish_right_t.webp" alt="" decoding="async"></div>
+    <div class="qy-fish qy-fish-diag"><img src="assets/qingya/_live/fish_diag_t.webp" alt="" decoding="async"></div>
+  </div>
+  <div class="qy-glass" aria-hidden="true"></div>
   <div class="relief-frost"></div>
   <div class="relief-grain"></div>
   <div class="relief-light" id="reliefLight"></div>
@@ -3798,6 +3840,47 @@ function initWeekApp(){
   })();
 })();
 
+</script>
+
+<script>
+/* 水底游鱼 4 层景深（远群鱼→左游→右游→斜游近景）+ 玻璃层；接 关背景动效 */
+(function(){
+  var q=function(sel){ return document.querySelector(sel); };
+  var glass=q('.qy-glass');
+  var fish=[
+    {el:q('.qy-fish-group'), depth:.18, ax:12, ay:7,  sp:.052, rot:1.2, ph:.4,  sc:.006},
+    {el:q('.qy-fish-left'),  depth:.34, ax:20, ay:11, sp:.072, rot:2.2, ph:2.1, sc:.007},
+    {el:q('.qy-fish-right'), depth:.58, ax:28, ay:15, sp:.086, rot:2.8, ph:4.0, sc:.008},
+    {el:q('.qy-fish-diag'),  depth:1.0, ax:36, ay:20, sp:.108, rot:3.2, ph:1.3, sc:.009}
+  ].filter(function(f){ return f.el; });
+  if(!fish.length) return;
+  var still0=false; try{ still0 = localStorage.getItem('w1_parallax_still')==='1'; }catch(e){}
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var still = still0 || reduce, px=0, py=0, tx=0, ty=0, raf=0, t0=performance.now();
+  function rest(){ fish.forEach(function(f){ f.el.style.transform='translate3d(0,0,0) rotate(0deg)'; }); }
+  function setStill(v){ still=v; document.body.classList.toggle('qy-still', v); if(v){ if(raf) cancelAnimationFrame(raf); raf=0; rest(); } else { t0=performance.now(); raf=requestAnimationFrame(frame); } }
+  document.addEventListener('pointermove', function(e){
+    tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2;
+    if(glass){ glass.style.setProperty('--gx',(e.clientX/window.innerWidth*100).toFixed(1)+'%'); glass.style.setProperty('--gy',(e.clientY/window.innerHeight*100).toFixed(1)+'%'); }
+  },{passive:true});
+  function frame(now){
+    if(still) return;
+    var t=(now-t0)/1000;
+    px+=(tx-px)*.05; py+=(ty-py)*.05;
+    for(var k=0;k<fish.length;k++){
+      var f=fish[k], s=f.sp;
+      var dx=Math.sin(t*s+f.ph)*f.ax + Math.sin(t*s*.41+f.ph)*f.ax*.55;
+      var dy=Math.cos(t*s*.82+f.ph)*f.ay + Math.sin(t*s*.33+f.ph)*f.ay*.5;
+      var rot=Math.sin(t*s*.72+f.ph)*f.rot;
+      var sc=1+Math.sin(t*s*1.7+f.ph)*f.sc;
+      f.el.style.transform='translate3d('+(dx+px*24*f.depth).toFixed(1)+'px,'+(dy+py*15*f.depth).toFixed(1)+'px,0) rotate('+rot.toFixed(2)+'deg) scale('+sc.toFixed(4)+')';
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  if(still){ setStill(true); } else { raf=requestAnimationFrame(frame); }
+  var btn=document.getElementById('parallaxStill');
+  if(btn) btn.addEventListener('click', function(){ setTimeout(function(){ setStill(btn.getAttribute('aria-pressed')==='true'); },0); });
+})();
 </script>
 </body>
 </html>
